@@ -4,7 +4,67 @@ VBF is an open file format for what is built, such as an app. A person or an age
 that are already tested, a checker proves it with the rules of each area, and a runtime runs it as it is, without
 generating code.
 
-**Status:** version 0 is being drafted.
+**Status:** version 0 is a draft. It may change in any way before version 1 is published.
+
+## A file
+
+```json
+{
+  "$schema": "vbf/0",
+  "name": "Hello",
+  "uses": ["app@0.1.0"],
+  "parts": [
+    { "id": "home", "kind": "app:Screen", "title": "Hello", "start": true, "children": ["hello"] },
+    { "id": "hello", "kind": "app:Text", "text": "Hello, world." }
+  ]
+}
+```
+
+`uses` pins the packs the file is built from. Each part has an id and a kind from one of those packs, and the pack's
+rules say what makes it right. A restaurant menu with options, table orders and a kitchen is in
+[`examples/restaurant-menu.vbf.json`](examples/restaurant-menu.vbf.json).
+
+## Packs
+
+A pack brings the kinds of one area, the rules of that area and the examples that prove each rule. The official packs
+live here until they have maintainers of their own:
+
+| Pack                      | What it brings                                                    |
+| ------------------------- | ----------------------------------------------------------------- |
+| [`core`](packs/core)      | The shape of any file, actions, expressions and the links by id.  |
+| [`app`](packs/app)        | Screens, texts, buttons and lists.                                |
+| [`food`](packs/food)      | Menus, options, tables, orders, a cart and a kitchen.             |
+
+## What is in this repository
+
+| Path                                               | What it is                                                         |
+| -------------------------------------------------- | ------------------------------------------------------------------ |
+| [`docs/specification/v0/`](docs/specification/v0)  | The specification of version 0, one page per part.                 |
+| [`packs/`](packs)                                  | The official packs: kinds, rules and examples that must pass or fail. |
+| [`examples/`](examples)                            | Complete apps.                                                     |
+| [`skills/vbf-apps/`](skills/vbf-apps)              | An [Agent Skill](https://agentskills.io) that teaches agents to write VBF. |
+| [`docs/`](docs)                                    | The text of [verifiableformats.org/vbf](https://verifiableformats.org/vbf). |
+| [`tools/`](tools)                                  | The check that keeps all of the above in agreement.                |
+
+The JSON Schema of a file is [`packs/core/vbf-0.schema.json`](packs/core/vbf-0.schema.json), published as
+`https://verifiableformats.org/schema/vbf-0.schema.json`.
+
+## Checking the repository
+
+Files and packs are checked by the [verifier](https://github.com/verifiableformats/verifier). With its `verify` command
+on the path and Node.js 20 or later:
+
+```sh
+npm test
+```
+
+It runs every pack's examples, checks the example apps and the files the skill shows, and confirms that every rule has
+a problem on the specification's list and an example that fails with it.
+
+## Part of Verifiable Formats
+
+VBF is one of the [Verifiable Formats](https://verifiableformats.org), with [VPF](https://verifiableplanformat.org) for
+plans and the verifier that checks both.
 
 ## License
 
