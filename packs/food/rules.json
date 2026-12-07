@@ -1,0 +1,155 @@
+[
+  {
+    "id": "food.data.one",
+    "strength": "craft",
+    "target": "",
+    "phase": "references",
+    "check": "size(item_entities) <= 1 && size(table_entities) <= 1 && size(order_entities) <= 1",
+    "says": "The file has more than one entity of menu items, tables or orders.",
+    "origin": "VBF 0: one place has one menu, one set of tables and one book of orders; sections split a menu."
+  },
+  {
+    "id": "food.item.price",
+    "strength": "craft",
+    "target": "food:MenuItem",
+    "phase": "references",
+    "check": "self.price > 0",
+    "says": "The item has no price.",
+    "origin": "VBF 0: a menu item costs something; a free item is a choice of zero price inside another item."
+  },
+  {
+    "id": "food.item.allergens",
+    "strength": "craft",
+    "target": "food:MenuItem",
+    "phase": "references",
+    "check": "!(has(self.diet) && has(self.allergens)) || (!('gluten-free' in self.diet && 'gluten' in self.allergens) && !('lactose-free' in self.diet && 'lactose' in self.allergens) && !('vegan' in self.diet && self.allergens.exists(a, a in ['lactose', 'egg', 'fish', 'crustaceans', 'molluscs'])) && !('vegetarian' in self.diet && self.allergens.exists(a, a in ['fish', 'crustaceans', 'molluscs'])))",
+    "says": "The item's diet says it is free of something its allergens say it contains.",
+    "origin": "VBF 0: a person who avoids an allergen trusts both lists."
+  },
+  {
+    "id": "food.modifier.required-has-choices",
+    "strength": "craft",
+    "target": "food:Modifier",
+    "phase": "references",
+    "check": "!self.required || size(self.choices) > 0",
+    "says": "The option is required and offers nothing to choose.",
+    "origin": "Diner menu test 2026-12-07: an order went out without the doneness the item requires."
+  },
+  {
+    "id": "food.modifier.max",
+    "strength": "craft",
+    "target": "food:Modifier",
+    "phase": "references",
+    "check": "!has(self.max) || self.max <= size(self.choices)",
+    "says": "The option allows more picks than it has choices.",
+    "origin": "VBF 0: a limit no order can reach hides a mistake."
+  },
+  {
+    "id": "food.order.table",
+    "strength": "craft",
+    "target": "food:Order",
+    "phase": "references",
+    "check": "size(table_entities) != 1 || self.table in table_ids",
+    "says": "The order is for a table that does not exist.",
+    "origin": "VBF 0: every order reaches a table."
+  },
+  {
+    "id": "food.order.item",
+    "strength": "craft",
+    "target": "food:Order",
+    "phase": "references",
+    "check": "size(item_entities) != 1 || self.lines.all(l, menu_items.exists(i, i.id == l.item))",
+    "says": "An order line is for an item not on the menu.",
+    "origin": "VBF 0: orders are made from the menu."
+  },
+  {
+    "id": "food.order.choice",
+    "strength": "craft",
+    "target": "food:Order",
+    "phase": "references",
+    "check": "self.lines.all(l, menu_items.filter(i, i.id == l.item).all(i, l.choices.all(c, (has(i.options) ? i.options : []).exists(o, o.id == c.option && o.choices.exists(h, h.id == c.choice)))))",
+    "says": "An order line picks a choice its item does not offer.",
+    "origin": "VBF 0: an order picks among the choices on the menu."
+  },
+  {
+    "id": "food.order.choice-max",
+    "strength": "craft",
+    "target": "food:Order",
+    "phase": "references",
+    "check": "self.lines.all(l, menu_items.filter(i, i.id == l.item).all(i, (has(i.options) ? i.options : []).all(o, size(l.choices.filter(c, c.option == o.id)) <= (has(o.max) ? o.max : size(o.choices)))))",
+    "says": "An order line picks more choices than the option allows.",
+    "origin": "VBF 0: the menu sets how many choices an order may pick."
+  },
+  {
+    "id": "food.order.required-choice",
+    "strength": "craft",
+    "target": "food:Order",
+    "phase": "references",
+    "check": "self.lines.all(l, menu_items.filter(i, i.id == l.item).all(i, (has(i.options) ? i.options : []).all(o, !o.required || size(o.choices) == 0 || l.choices.exists(c, c.option == o.id))))",
+    "says": "An order line leaves a required option unchosen.",
+    "origin": "Diner menu test 2026-12-07: an order reached the kitchen without the doneness of the burger."
+  },
+  {
+    "id": "food.order.line-price",
+    "strength": "craft",
+    "target": "food:Order",
+    "phase": "references",
+    "check": "self.lines.all(l, menu_items.filter(i, i.id == l.item).all(i, l.unit_price == i.price + sum((has(i.options) ? i.options : []).map(o, sum(o.choices.map(h, h.price * size(l.choices.filter(c, c.option == o.id && c.choice == h.id)))))) && l.total == l.unit_price * l.quantity))",
+    "says": "An order line does not charge the item plus the choices it picked, times the quantity.",
+    "origin": "Diner menu test 2026-12-07: the burger was charged without the bacon that was chosen."
+  },
+  {
+    "id": "food.order.total",
+    "strength": "craft",
+    "target": "food:Order",
+    "phase": "references",
+    "check": "self.total == sum(self.lines.map(l, l.total))",
+    "says": "The order total is not the sum of its lines.",
+    "origin": "VBF 0: what a table pays is what it ordered."
+  },
+  {
+    "id": "food.menu.items",
+    "strength": "craft",
+    "target": "food:Menu",
+    "phase": "references",
+    "check": "has(root.data) && self.items in root.data && root.data[self.items].kind == 'food:MenuItem'",
+    "says": "The menu does not show an entity of menu items.",
+    "origin": "VBF 0: a menu shows menu items."
+  },
+  {
+    "id": "food.cart.orders",
+    "strength": "craft",
+    "target": "food:Cart",
+    "phase": "references",
+    "check": "has(root.data) && self.orders in root.data && root.data[self.orders].kind == 'food:Order'",
+    "says": "The cart does not keep its orders in an entity of orders.",
+    "origin": "VBF 0: a cart places orders."
+  },
+  {
+    "id": "food.cart.tables",
+    "strength": "craft",
+    "target": "food:Cart",
+    "phase": "references",
+    "check": "has(root.data) && self.tables in root.data && root.data[self.tables].kind == 'food:Table'",
+    "says": "The cart does not take its tables from an entity of tables.",
+    "origin": "VBF 0: a cart orders for a table."
+  },
+  {
+    "id": "food.kitchen.orders",
+    "strength": "craft",
+    "target": "food:Kitchen",
+    "phase": "references",
+    "check": "has(root.data) && self.orders in root.data && root.data[self.orders].kind == 'food:Order'",
+    "says": "The kitchen does not show an entity of orders.",
+    "origin": "VBF 0: the kitchen works through orders."
+  },
+  {
+    "id": "food.kitchen.staff",
+    "strength": "craft",
+    "target": "food:Kitchen",
+    "phase": "references",
+    "check": "screens.filter(s, self.id in s.children).all(s, has(s.role) && s.role in role_names && root.roles[s.role].login)",
+    "says": "The kitchen is on a screen anyone can open without signing in.",
+    "origin": "VBF 0: orders and the people who make them are seen only by staff who sign in."
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Table",
+  "description": "A table people order from.",
+  "type": "object",
+  "required": ["id", "label"],
+  "additionalProperties": false,
+  "properties": {
+    "id": true,
+    "label": { "type": "string", "minLength": 1, "maxLength": 40, "pattern": "\\S" }
+  }
+}

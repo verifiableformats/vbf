@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cart",
+  "description": "The order of the person's table, with its total and the way to pay.",
+  "type": "object",
+  "required": ["id", "kind", "orders", "tables", "pay"],
+  "additionalProperties": false,
+  "properties": {
+    "id": true,
+    "kind": { "const": "food:Cart" },
+    "orders": { "type": "string", "description": "An entity of kind food:Order." },
+    "tables": { "type": "string", "description": "An entity of kind food:Table." },
+    "pay": { "type": "object", "description": "The action that pays, checked as core:Action." }
+  }
+}

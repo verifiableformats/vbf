@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Kitchen",
+  "description": "The open orders, oldest first, where the staff moves each one along.",
+  "type": "object",
+  "required": ["id", "kind", "orders"],
+  "additionalProperties": false,
+  "properties": {
+    "id": true,
+    "kind": { "const": "food:Kitchen" },
+    "orders": { "type": "string", "description": "An entity of kind food:Order." }
+  }
+}

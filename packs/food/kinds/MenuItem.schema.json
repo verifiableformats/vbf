@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MenuItem",
+  "description": "Something on the menu. Prices are whole cents of the file's currency.",
+  "type": "object",
+  "required": ["id", "name", "section", "price"],
+  "additionalProperties": false,
+  "properties": {
+    "id": true,
+    "name": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "\\S" },
+    "section": { "type": "string", "minLength": 1, "maxLength": 40, "pattern": "\\S" },
+    "description": { "type": "string", "maxLength": 300 },
+    "price": { "type": "integer", "minimum": 0, "maximum": 100000000 },
+    "allergens": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "gluten", "crustaceans", "egg", "fish", "peanut", "soy", "lactose", "tree-nuts",
+          "celery", "mustard", "sesame", "sulphites", "lupin", "molluscs"
+        ]
+      }
+    },
+    "diet": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "enum": ["vegan", "vegetarian", "gluten-free", "lactose-free"] }
+    },
+    "options": {
+      "type": "array",
+      "maxItems": 10,
+      "items": { "type": "object" },
+      "description": "Choices a person makes about the item, each checked as food:Modifier."
+    },
+    "featured": { "type": "boolean" },
+    "available": { "type": "boolean", "description": "False while the item is sold out." }
+  }
+}
