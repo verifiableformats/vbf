@@ -1,0 +1,1 @@
+{ "$schema": "vbf/0", "name": "Hello", "uses": ["app@0.1.0"], "parts": [] }

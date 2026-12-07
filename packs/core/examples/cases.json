@@ -1,0 +1,136 @@
+{
+  "description": "Examples of the core pack. Each file in pass/ has no problem; each file in fail/ has exactly the problems listed.",
+  "cases": [
+    {
+      "file": "pass/tables.vbf.json",
+      "valid": true,
+      "note": "Records of a kind, a list, two screens and the actions go and back."
+    },
+    {
+      "file": "fail/file-no-schema.vbf.json",
+      "valid": false,
+      "problems": ["core.shape"],
+      "note": "The file does not say it is VBF."
+    },
+    {
+      "file": "fail/file-other-schema.vbf.json",
+      "valid": false,
+      "problems": ["core.shape"],
+      "note": "The file names another version."
+    },
+    {
+      "file": "fail/file-unknown-field.vbf.json",
+      "valid": false,
+      "problems": ["core.shape"],
+      "note": "A field the format does not define."
+    },
+    {
+      "file": "fail/file-name-blank.vbf.json",
+      "valid": false,
+      "problems": ["core.shape"],
+      "note": "The file does not say what is built."
+    },
+    {
+      "file": "fail/file-no-parts.vbf.json",
+      "valid": false,
+      "problems": ["core.shape"],
+      "note": "A file with no part."
+    },
+    {
+      "file": "fail/uses-no-version.vbf.json",
+      "valid": false,
+      "problems": ["verifier.pack"],
+      "note": "A pack without its version, which the checker cannot find."
+    },
+    {
+      "file": "fail/needs-unknown-block.vbf.json",
+      "valid": false,
+      "problems": ["core.shape"],
+      "note": "A block no contract defines."
+    },
+    {
+      "file": "fail/part-id-shape.vbf.json",
+      "valid": false,
+      "problems": ["core.shape"],
+      "note": "A part id with capital letters."
+    },
+    {
+      "file": "fail/role-anyone.vbf.json",
+      "valid": false,
+      "problems": ["core.shape"],
+      "note": "A role named anyone, which is reserved."
+    },
+    {
+      "file": "fail/action-two.vbf.json",
+      "valid": false,
+      "problems": ["core.shape"],
+      "note": "An action that both goes and goes back."
+    },
+    {
+      "file": "fail/part-duplicate-id.vbf.json",
+      "valid": false,
+      "problems": ["core.part.duplicate-id"],
+      "note": "Two parts with the same id."
+    },
+    {
+      "file": "fail/part-kind-unknown.vbf.json",
+      "valid": false,
+      "problems": ["verifier.kind"],
+      "note": "A kind the pack does not have."
+    },
+    {
+      "file": "fail/part-kind-other-pack.vbf.json",
+      "valid": false,
+      "problems": ["verifier.kind"],
+      "note": "A kind from a pack the file does not use."
+    },
+    {
+      "file": "fail/data-kind-unknown.vbf.json",
+      "valid": false,
+      "problems": ["core.data.kind"],
+      "note": "An entity of a kind no pack has."
+    },
+    {
+      "file": "fail/record-kind-unknown.vbf.json",
+      "valid": false,
+      "problems": ["verifier.kind"],
+      "note": "Records of an entity whose kind no pack has."
+    },
+    {
+      "file": "fail/data-role-unknown.vbf.json",
+      "valid": false,
+      "problems": ["core.data.role"],
+      "note": "Access given to a role the file does not have."
+    },
+    {
+      "file": "fail/record-entity-unknown.vbf.json",
+      "valid": false,
+      "problems": ["core.record.entity"],
+      "note": "Records of an entity the file does not declare."
+    },
+    {
+      "file": "fail/record-duplicate-id.vbf.json",
+      "valid": false,
+      "problems": ["core.record.duplicate-id"],
+      "note": "Two records with the same id."
+    },
+    {
+      "file": "fail/action-go-unknown.vbf.json",
+      "valid": false,
+      "problems": ["core.action.go"],
+      "note": "An action that goes to a part that does not exist."
+    },
+    {
+      "file": "fail/expression-syntax.vbf.json",
+      "valid": false,
+      "problems": ["core.expression.syntax"],
+      "note": "An amount written as an expression that does not parse."
+    },
+    {
+      "file": "fail/action-call-not-needed.vbf.json",
+      "valid": false,
+      "problems": ["core.action.need"],
+      "note": "An action that calls a block the file does not need."
+    }
+  ]
+}
