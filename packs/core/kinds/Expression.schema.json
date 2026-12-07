@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Expression",
+  "description": "A value computed when the file runs, written in CEL.",
+  "type": "object",
+  "required": ["expr"],
+  "additionalProperties": false,
+  "properties": { "expr": { "type": "string", "minLength": 1, "maxLength": 1000 } }
+}

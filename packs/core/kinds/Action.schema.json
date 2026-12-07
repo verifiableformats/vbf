@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Action",
+  "description": "What happens when a person acts on a part: go to a screen, go back, or call a block.",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": ["go"],
+      "additionalProperties": false,
+      "properties": { "go": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$" } }
+    },
+    {
+      "type": "object",
+      "required": ["back"],
+      "additionalProperties": false,
+      "properties": { "back": { "const": true } }
+    },
+    {
+      "type": "object",
+      "required": ["call"],
+      "additionalProperties": false,
+      "properties": {
+        "call": { "type": "string", "pattern": "^[a-z]+\\.[a-z][a-z0-9_]{0,39}$" },
+        "with": { "type": "object", "propertyNames": { "pattern": "^[a-z][a-z0-9_]{0,39}$" } }
+      }
+    }
+  ]
+}

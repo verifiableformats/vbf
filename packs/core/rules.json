@@ -1,0 +1,74 @@
+[
+  {
+    "id": "core.part.duplicate-id",
+    "strength": "craft",
+    "target": "/parts/*",
+    "phase": "references",
+    "check": "size(part_ids.filter(i, i == self.id)) == 1",
+    "says": "Another part has the same id.",
+    "origin": "VBF 0: parts are linked by id, so an id names one part."
+  },
+  {
+    "id": "core.data.kind",
+    "strength": "craft",
+    "target": "/data/*",
+    "phase": "references",
+    "check": "self.kind in kinds",
+    "says": "The entity's kind is in none of the packs the file uses.",
+    "origin": "VBF 0: every kind comes from a pack the check loads."
+  },
+  {
+    "id": "core.data.role",
+    "strength": "craft",
+    "target": "/data/*",
+    "phase": "references",
+    "check": "!has(self.access) || ((has(self.access.read) ? self.access.read : []) + (has(self.access.write) ? self.access.write : [])).all(r, r == 'anyone' || r in role_names)",
+    "says": "The entity gives access to a role the file does not have.",
+    "origin": "VBF 0: access names the file's roles, or anyone."
+  },
+  {
+    "id": "core.record.entity",
+    "strength": "craft",
+    "target": "/records/*",
+    "phase": "references",
+    "check": "has(root.data) && path[0] in root.data",
+    "says": "These records belong to an entity the file does not declare.",
+    "origin": "VBF 0: records are checked against the kind of their entity."
+  },
+  {
+    "id": "core.record.duplicate-id",
+    "strength": "craft",
+    "target": "/records/*/*",
+    "phase": "references",
+    "check": "size(root.records[path[0]].filter(r, r.id == self.id)) == 1",
+    "says": "Another record of the same entity has the same id.",
+    "origin": "VBF 0: records are linked by id."
+  },
+  {
+    "id": "core.action.go",
+    "strength": "craft",
+    "target": "core:Action",
+    "phase": "references",
+    "check": "!has(self.go) || self.go in part_ids",
+    "says": "The action goes to a part that does not exist.",
+    "origin": "VBF 0: an action that goes somewhere names a part of the file."
+  },
+  {
+    "id": "core.action.need",
+    "strength": "craft",
+    "target": "core:Action",
+    "phase": "references",
+    "check": "!has(self.call) || (has(root.needs) && self.call.split('.')[0] in root.needs)",
+    "says": "The action calls a block the file does not list in needs.",
+    "origin": "VBF 0: a file declares every block it calls, so the runtime can provide it before it runs."
+  },
+  {
+    "id": "core.expression.syntax",
+    "strength": "craft",
+    "target": "core:Expression",
+    "phase": "references",
+    "check": "parses_cel(self.expr)",
+    "says": "The expression is not valid CEL.",
+    "origin": "VBF 0: expressions are CEL, checked before the file runs."
+  }
+]
