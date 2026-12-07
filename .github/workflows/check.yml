@@ -1,0 +1,32 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  # The verifier commit the packs are checked with. Raise it when the verifier changes the pack contract.
+  VERIFIER_REV: 30206a8033e476193b522f94ace2da70933995d7
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cargo/bin/verify
+          key: verify-${{ env.VERIFIER_REV }}
+      - name: Install the verifier
+        run: |
+          command -v verify || cargo install --locked --git https://github.com/verifiableformats/verifier \
+            --rev "$VERIFIER_REV" vf-verifier-cli
+      - run: npm test

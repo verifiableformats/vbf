@@ -1,0 +1,11 @@
+{
+  "name": "vbf",
+  "private": true,
+  "description": "The Verifiable Build Format: specification, official packs, examples and skill.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node tools/conformance.mjs"
+  }
+}
