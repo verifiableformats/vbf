@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Button",
+  "description": "A button that does one action.",
+  "type": "object",
+  "required": ["id", "kind", "label", "on"],
+  "additionalProperties": false,
+  "properties": {
+    "id": true,
+    "kind": { "const": "app:Button" },
+    "label": { "type": "string", "minLength": 1, "maxLength": 40, "pattern": "\\S" },
+    "on": { "type": "object", "description": "The action, checked as core:Action." }
+  }
+}

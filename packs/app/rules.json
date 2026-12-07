@@ -1,0 +1,74 @@
+[
+  {
+    "id": "app.screen.start",
+    "strength": "craft",
+    "target": "",
+    "phase": "references",
+    "check": "size(screens.filter(s, has(s.start) && s.start)) == 1",
+    "says": "Exactly one screen must open first.",
+    "origin": "VBF 0: an app opens on one screen."
+  },
+  {
+    "id": "app.screen.start-public",
+    "strength": "craft",
+    "target": "app:Screen",
+    "phase": "references",
+    "check": "!(has(self.start) && self.start) || !has(self.role) || !(self.role in role_names) || !root.roles[self.role].login",
+    "says": "The screen that opens first asks for a login.",
+    "origin": "VBF 0: whoever opens the app sees something before signing in."
+  },
+  {
+    "id": "app.screen.role",
+    "strength": "craft",
+    "target": "app:Screen",
+    "phase": "references",
+    "check": "!has(self.role) || self.role in role_names",
+    "says": "The screen is for a role the file does not have.",
+    "origin": "VBF 0: a screen names one of the file's roles."
+  },
+  {
+    "id": "app.screen.child",
+    "strength": "craft",
+    "target": "app:Screen",
+    "phase": "references",
+    "check": "self.children.all(c, c in part_ids)",
+    "says": "The screen shows a part that does not exist.",
+    "origin": "VBF 0: a screen's children are parts of the file."
+  },
+  {
+    "id": "app.screen.child-screen",
+    "strength": "craft",
+    "target": "app:Screen",
+    "phase": "references",
+    "check": "self.children.all(c, !screens.exists(s, s.id == c))",
+    "says": "The screen shows another screen inside it.",
+    "origin": "VBF 0: screens are reached by going to them, never nested."
+  },
+  {
+    "id": "app.part.parent",
+    "strength": "craft",
+    "target": "/parts/*",
+    "phase": "references",
+    "check": "self.kind == 'app:Screen' || size(screens.filter(s, self.id in s.children)) == 1",
+    "says": "The part is not shown by exactly one screen.",
+    "origin": "VBF 0: every part but a screen sits on one screen, so nothing is lost or drawn twice."
+  },
+  {
+    "id": "app.action.screen",
+    "strength": "craft",
+    "target": "core:Action",
+    "phase": "references",
+    "check": "!has(self.go) || !(self.go in part_ids) || screens.exists(s, s.id == self.go)",
+    "says": "The action goes to a part that is not a screen.",
+    "origin": "VBF 0: a person goes to screens."
+  },
+  {
+    "id": "app.list.source",
+    "strength": "craft",
+    "target": "app:List",
+    "phase": "references",
+    "check": "has(root.data) && self.source in root.data",
+    "says": "The list shows an entity the file does not declare.",
+    "origin": "VBF 0: a list shows the records of one of the file's entities."
+  }
+]

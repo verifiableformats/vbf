@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Screen",
+  "description": "A screen a person sees, with its parts in order.",
+  "type": "object",
+  "required": ["id", "kind", "title", "children"],
+  "additionalProperties": false,
+  "properties": {
+    "id": true,
+    "kind": { "const": "app:Screen" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 60, "pattern": "\\S" },
+    "start": { "type": "boolean", "description": "The screen that opens first." },
+    "role": { "type": "string", "description": "Only this role opens the screen." },
+    "children": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "uniqueItems": true,
+      "items": { "type": "string" }
+    }
+  }
+}

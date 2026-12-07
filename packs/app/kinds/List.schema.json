@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "List",
+  "description": "The records of an entity, one row each.",
+  "type": "object",
+  "required": ["id", "kind", "source", "show"],
+  "additionalProperties": false,
+  "properties": {
+    "id": true,
+    "kind": { "const": "app:List" },
+    "source": { "type": "string", "description": "The entity whose records the list shows." },
+    "show": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,39}$" },
+      "description": "The fields each row shows, in order."
+    },
+    "on_select": { "type": "object", "description": "The action when a row is chosen, checked as core:Action." }
+  }
+}
