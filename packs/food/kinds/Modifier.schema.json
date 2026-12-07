@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Modifier",
+  "description": "An option of a menu item, such as the doneness of a burger or its extras.",
+  "type": "object",
+  "required": ["id", "name", "required", "choices"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 40, "pattern": "\\S" },
+    "required": { "type": "boolean", "description": "Whether every order of the item must choose." },
+    "max": { "type": "integer", "minimum": 1, "maximum": 20, "description": "How many choices one order may pick." },
+    "choices": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "price"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$" },
+          "name": { "type": "string", "minLength": 1, "maxLength": 40, "pattern": "\\S" },
+          "price": { "type": "integer", "minimum": 0, "maximum": 100000000, "description": "Added to the item." }
+        }
+      }
+    }
+  }
+}

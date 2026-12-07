@@ -1,0 +1,78 @@
+{
+  "description": "Examples of the app pack. Each file in pass/ has no problem; each file in fail/ has exactly the problems listed.",
+  "cases": [
+    { "file": "pass/smallest.vbf.json", "valid": true, "note": "One screen with one text." },
+    {
+      "file": "fail/screen-no-title.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "A screen without a title."
+    },
+    {
+      "file": "fail/button-no-action.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "A button that does nothing."
+    },
+    {
+      "file": "fail/screen-start-none.vbf.json",
+      "valid": false,
+      "problems": ["app.screen.start"],
+      "note": "No screen opens first."
+    },
+    {
+      "file": "fail/screen-start-two.vbf.json",
+      "valid": false,
+      "problems": ["app.screen.start"],
+      "note": "Two screens open first."
+    },
+    {
+      "file": "fail/screen-start-login.vbf.json",
+      "valid": false,
+      "problems": ["app.screen.start-public"],
+      "note": "The first screen asks for a login."
+    },
+    {
+      "file": "fail/screen-role-unknown.vbf.json",
+      "valid": false,
+      "problems": ["app.screen.role"],
+      "note": "A screen for a role the file does not have."
+    },
+    {
+      "file": "fail/screen-child-unknown.vbf.json",
+      "valid": false,
+      "problems": ["app.screen.child"],
+      "note": "A screen shows a part that does not exist."
+    },
+    {
+      "file": "fail/screen-child-screen.vbf.json",
+      "valid": false,
+      "problems": ["app.screen.child-screen"],
+      "note": "A screen inside another screen."
+    },
+    {
+      "file": "fail/part-no-screen.vbf.json",
+      "valid": false,
+      "problems": ["app.part.parent"],
+      "note": "A part that no screen shows."
+    },
+    {
+      "file": "fail/part-two-screens.vbf.json",
+      "valid": false,
+      "problems": ["app.part.parent"],
+      "note": "A part shown by two screens."
+    },
+    {
+      "file": "fail/action-go-not-screen.vbf.json",
+      "valid": false,
+      "problems": ["app.action.screen"],
+      "note": "An action that goes to a part that is not a screen."
+    },
+    {
+      "file": "fail/list-source-unknown.vbf.json",
+      "valid": false,
+      "problems": ["app.list.source"],
+      "note": "A list of an entity the file does not declare."
+    }
+  ]
+}

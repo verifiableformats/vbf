@@ -1,0 +1,18 @@
+{
+  "id": "app",
+  "version": "0.1.0",
+  "says": "Screens, texts, buttons and lists: the parts every app is made of.",
+  "depends": { "core": "0.1.0" },
+  "kinds": {
+    "Screen": "kinds/Screen.schema.json",
+    "Text": "kinds/Text.schema.json",
+    "Button": "kinds/Button.schema.json",
+    "List": "kinds/List.schema.json"
+  },
+  "locate": [
+    { "in": "app:Button", "at": "/on", "kind": "'core:Action'" },
+    { "in": "app:List", "at": "/on_select", "kind": "'core:Action'" }
+  ],
+  "values": [{ "name": "screens", "is": "root.parts.filter(p, p.kind == 'app:Screen')" }],
+  "phases": ["references"]
+}

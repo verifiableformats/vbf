@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Menu",
+  "description": "The menu, by section, where a person picks an item and its options.",
+  "type": "object",
+  "required": ["id", "kind", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "id": true,
+    "kind": { "const": "food:Menu" },
+    "items": { "type": "string", "description": "An entity of kind food:MenuItem." }
+  }
+}

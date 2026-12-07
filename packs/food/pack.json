@@ -1,0 +1,33 @@
+{
+  "id": "food",
+  "version": "0.1.0",
+  "says": "Menus, options, tables, orders and the kitchen of a place that serves food.",
+  "depends": { "core": "0.1.0", "app": "0.1.0" },
+  "kinds": {
+    "MenuItem": "kinds/MenuItem.schema.json",
+    "Modifier": "kinds/Modifier.schema.json",
+    "Table": "kinds/Table.schema.json",
+    "Order": "kinds/Order.schema.json",
+    "Menu": "kinds/Menu.schema.json",
+    "Cart": "kinds/Cart.schema.json",
+    "Kitchen": "kinds/Kitchen.schema.json"
+  },
+  "locate": [
+    { "in": "food:MenuItem", "at": "/options/*", "kind": "'food:Modifier'" },
+    { "in": "food:Cart", "at": "/pay", "kind": "'core:Action'" }
+  ],
+  "values": [
+    { "name": "item_entities", "is": "has(root.data) ? root.data.filter(k, root.data[k].kind == 'food:MenuItem') : []" },
+    { "name": "table_entities", "is": "has(root.data) ? root.data.filter(k, root.data[k].kind == 'food:Table') : []" },
+    { "name": "order_entities", "is": "has(root.data) ? root.data.filter(k, root.data[k].kind == 'food:Order') : []" },
+    {
+      "name": "menu_items",
+      "is": "size(item_entities) == 1 && has(root.records) && item_entities[0] in root.records ? root.records[item_entities[0]] : []"
+    },
+    {
+      "name": "table_ids",
+      "is": "size(table_entities) == 1 && has(root.records) && table_entities[0] in root.records ? root.records[table_entities[0]].map(t, t.id) : []"
+    }
+  ],
+  "phases": ["references"]
+}

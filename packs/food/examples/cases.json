@@ -1,0 +1,130 @@
+{
+  "description": "Examples of the food pack. Each file in pass/ has no problem; each file in fail/ has exactly the problems listed.",
+  "cases": [
+    {
+      "file": "pass/menu.vbf.json",
+      "valid": true,
+      "note": "A diner menu with options, tables, an order, a cart and a kitchen for the staff."
+    },
+    { "file": "pass/menu-no-orders.vbf.json", "valid": true, "note": "A menu before its first order." },
+    {
+      "file": "pass/optional-unchosen.vbf.json",
+      "valid": true,
+      "note": "An order line that leaves an optional option unchosen."
+    },
+    {
+      "file": "fail/item-price-zero.vbf.json",
+      "valid": false,
+      "problems": ["food.item.price"],
+      "note": "An item that costs nothing."
+    },
+    {
+      "file": "fail/item-price-negative.vbf.json",
+      "valid": false,
+      "problems": ["food.shape"],
+      "note": "An item with a negative price."
+    },
+    {
+      "file": "fail/item-allergens-contradict.vbf.json",
+      "valid": false,
+      "problems": ["food.item.allergens"],
+      "note": "An item that is gluten-free and contains gluten."
+    },
+    {
+      "file": "fail/modifier-required-no-choices.vbf.json",
+      "valid": false,
+      "problems": ["food.modifier.required-has-choices"],
+      "note": "A required option with nothing to choose."
+    },
+    {
+      "file": "fail/modifier-max-over.vbf.json",
+      "valid": false,
+      "problems": ["food.modifier.max"],
+      "note": "An option that allows more picks than it has choices."
+    },
+    {
+      "file": "fail/order-required-choice-missing.vbf.json",
+      "valid": false,
+      "problems": ["food.order.required-choice"],
+      "note": "An order line without the doneness the burger requires."
+    },
+    {
+      "file": "fail/order-line-price-without-extra.vbf.json",
+      "valid": false,
+      "problems": ["food.order.line-price"],
+      "note": "An order line that charges the burger without the bacon chosen."
+    },
+    {
+      "file": "fail/order-total-wrong.vbf.json",
+      "valid": false,
+      "problems": ["food.order.total"],
+      "note": "An order total that is not the sum of its lines."
+    },
+    {
+      "file": "fail/order-table-unknown.vbf.json",
+      "valid": false,
+      "problems": ["food.order.table"],
+      "note": "An order for a table that does not exist."
+    },
+    {
+      "file": "fail/order-item-unknown.vbf.json",
+      "valid": false,
+      "problems": ["food.order.item"],
+      "note": "An order line for an item not on the menu."
+    },
+    {
+      "file": "fail/order-choice-unknown.vbf.json",
+      "valid": false,
+      "problems": ["food.order.choice"],
+      "note": "An order line with a choice the option does not offer."
+    },
+    {
+      "file": "fail/order-choice-over-max.vbf.json",
+      "valid": false,
+      "problems": ["food.order.choice-max"],
+      "note": "An order line with more extras than the option allows."
+    },
+    {
+      "file": "fail/order-status-unknown.vbf.json",
+      "valid": false,
+      "problems": ["food.shape"],
+      "note": "An order in a state the kitchen does not know."
+    },
+    {
+      "file": "fail/menu-two-item-entities.vbf.json",
+      "valid": false,
+      "problems": ["food.data.one"],
+      "note": "Two entities of menu items in one file."
+    },
+    {
+      "file": "fail/menu-items-wrong-kind.vbf.json",
+      "valid": false,
+      "problems": ["food.menu.items"],
+      "note": "A menu that lists tables."
+    },
+    {
+      "file": "fail/cart-orders-wrong-kind.vbf.json",
+      "valid": false,
+      "problems": ["food.cart.orders"],
+      "note": "A cart that keeps its orders in the menu."
+    },
+    {
+      "file": "fail/cart-tables-wrong-kind.vbf.json",
+      "valid": false,
+      "problems": ["food.cart.tables"],
+      "note": "A cart whose tables are orders."
+    },
+    {
+      "file": "fail/kitchen-orders-wrong-kind.vbf.json",
+      "valid": false,
+      "problems": ["food.kitchen.orders"],
+      "note": "A kitchen that shows tables as orders."
+    },
+    {
+      "file": "fail/kitchen-public.vbf.json",
+      "valid": false,
+      "problems": ["food.kitchen.staff"],
+      "note": "A kitchen screen anyone can open without a login."
+    }
+  ]
+}

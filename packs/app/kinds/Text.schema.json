@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Text",
+  "description": "Words on a screen.",
+  "type": "object",
+  "required": ["id", "kind", "text"],
+  "additionalProperties": false,
+  "properties": {
+    "id": true,
+    "kind": { "const": "app:Text" },
+    "text": { "type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S" }
+  }
+}
