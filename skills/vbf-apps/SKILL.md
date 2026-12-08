@@ -21,7 +21,7 @@ Read these before writing, since a file that breaks one does not run:
 - Exactly one screen has `"start": true`, and it has no `role` that signs in.
 - Every part but a screen is in the `children` of exactly one screen. Screens are never children.
 - A button's `on` is one action: `{ "go": "screen-id" }`, `{ "back": true }` or `{ "call": "block.operation" }`. A
-  called block is listed in `needs`.
+  called block is listed in `needs`, and the operation is one of its own (see the blocks in the format reference).
 - Prices are whole cents: `2890`, never `28.90`. Every item costs more than 0.
 - A kitchen sits on a screen whose `role` signs in.
 - No field outside the format, anywhere: a mistyped field makes the file invalid.

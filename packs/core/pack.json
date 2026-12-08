@@ -13,7 +13,11 @@
   "values": [
     { "name": "part_ids", "is": "root.parts.map(p, p.id)" },
     { "name": "role_names", "is": "has(root.roles) ? root.roles.map(r, r) : []" },
-    { "name": "used_packs", "is": "(has(root.uses) ? root.uses.map(u, u.split('@')[0]) : []) + ['core']" }
+    { "name": "used_packs", "is": "(has(root.uses) ? root.uses.map(u, u.split('@')[0]) : []) + ['core']" },
+    {
+      "name": "operations",
+      "is": "['auth.me', 'auth.sign_in', 'auth.sign_out', 'data.create', 'data.delete', 'data.get', 'data.list', 'data.update', 'fiscal.cancel', 'fiscal.get', 'fiscal.issue', 'orders.advance', 'orders.cancel', 'orders.get', 'orders.list', 'orders.place', 'payments.charge', 'payments.get', 'payments.refund']"
+    }
   ],
   "phases": ["references"]
 }
