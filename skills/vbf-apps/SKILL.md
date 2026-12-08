@@ -74,7 +74,9 @@ Every field, kind and problem code is in [references/format.md](references/forma
 ## Building and changing a file
 
 1. Ask what the person wants built, and for whom. Read a photo of a paper menu into `records` as it is written.
-2. Write the file once, then check it: `verify check app.vbf.json --pack packs/core --packs packs`.
+2. Write the file once, then check it: `verify check app.vbf.json --pack vbf/packs/core --packs packs`, with the core
+   pack from https://github.com/verifiableformats/vbf and each pack in `uses` from its repository, such as
+   https://github.com/verifiableformats/vbf-pack-food, in `packs/`.
 3. Fix each problem by its code and place, and check again until it passes.
 4. Change a file only by small edits ([JSON Patch](https://www.rfc-editor.org/rfc/rfc6902)), each checked before it is
    kept: "make the burger featured" is one `replace`.

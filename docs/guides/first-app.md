@@ -23,10 +23,13 @@ Save this as `hello.vbf.json`:
 
 ## 2. Check it
 
-Check the file with the [verifier](https://github.com/verifiableformats/verifier) and the packs of this repository:
+Check the file with the [verifier](https://github.com/verifiableformats/verifier). It needs the core pack, from the
+VBF repository, and a folder holding the app pack:
 
 ```sh
-verify check hello.vbf.json --pack packs/core --packs packs
+git clone --depth 1 https://github.com/verifiableformats/vbf
+git clone --depth 1 https://github.com/verifiableformats/vbf-pack-app packs/app
+verify check hello.vbf.json --pack vbf/packs/core --packs packs
 ```
 
 It ends with 0 when the file passes. Otherwise it lists each problem with its code, its place and a sentence.

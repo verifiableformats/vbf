@@ -61,5 +61,5 @@ The `country-br` pack is the first. A file for a place in Brazil adds `country-b
 
 The CNPJ is written without punctuation, in the alphanumeric form the Federal Revenue issues since July 2026 or the
 numeric form before it. A file that takes payments MUST need `fiscal`, so that each sale carries its NFC-e, unless the
-business is an MEI, which does not issue one for sales to individuals. The problems are the `country-br.*` codes on
-the [problems page](./problems#country-br).
+business is an MEI, which does not issue one for sales to individuals. The problems are the `country-br.*` codes in the
+[pack's README](https://github.com/verifiableformats/vbf-pack-country-br#problems).

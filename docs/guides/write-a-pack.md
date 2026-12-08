@@ -1,16 +1,18 @@
 # Write a pack
 
-A pack brings the kinds of one area, the rules of that area and the examples that prove them. The `food` pack of this
-repository is a full one to read alongside this guide.
+A pack brings the kinds of one area, the rules of that area and the examples that prove them. Each pack lives in a
+repository of its own, and the [food pack](https://github.com/verifiableformats/vbf-pack-food) is a full one to read alongside this
+guide.
 
 ## The folder
 
 ```
-packs/food/
+vbf-pack-food/
 ├── pack.json      id, version, the packs it depends on, its kinds, where they are, its values
 ├── kinds/         one JSON Schema per kind
 ├── rules.json     the rules, each a CEL check with a strength, a sentence and an origin
 ├── examples/      cases.json, with files in pass/ and fail/
+├── tools/         check.mjs, which confirms that every rule is documented and fails an example
 └── README.md
 ```
 

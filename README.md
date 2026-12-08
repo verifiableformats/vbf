@@ -26,22 +26,22 @@ rules say what makes it right. A restaurant menu with options, table orders and 
 
 ## Packs
 
-A pack brings the kinds of one area, the rules of that area and the examples that prove each rule. The official packs
-live here until they have maintainers of their own:
+A pack brings the kinds of one area, the rules of that area and the examples that prove each rule. The core pack lives
+here, with the format; every other pack lives in a repository of its own:
 
-| Pack                      | What it brings                                                    |
-| ------------------------- | ----------------------------------------------------------------- |
-| [`core`](packs/core)      | The shape of any file, actions, expressions and the links by id.  |
-| [`app`](packs/app)        | Screens, texts, buttons and lists.                                |
-| [`food`](packs/food)      | Menus, options, tables, orders, a cart and a kitchen.             |
-| [`country-br`](packs/country-br) | Brazil: the business, NFC-e for each sale, item tax data and LGPD. |
+| Pack                                                  | What it brings                                                     |
+| ----------------------------------------------------- | ------------------------------------------------------------------ |
+| [`core`](packs/core)                                  | The shape of any file, actions, expressions and the links by id.   |
+| [`app`](https://github.com/verifiableformats/vbf-pack-app)               | Screens, texts, buttons and lists.                                 |
+| [`food`](https://github.com/verifiableformats/vbf-pack-food)             | Menus, options, tables, orders, a cart and a kitchen.              |
+| [`country-br`](https://github.com/verifiableformats/vbf-pack-country-br) | Brazil: the business, NFC-e for each sale, item tax data and LGPD. |
 
 ## What is in this repository
 
 | Path                                               | What it is                                                         |
 | -------------------------------------------------- | ------------------------------------------------------------------ |
 | [`docs/specification/v0/`](docs/specification/v0)  | The specification of version 0, one page per part.                 |
-| [`packs/`](packs)                                  | The official packs: kinds, rules and examples that must pass or fail. |
+| [`packs/core/`](packs/core)                        | The core pack: kinds, rules and examples that must pass or fail.   |
 | [`blocks/`](blocks)                                | The OpenAPI contracts of the blocks a runtime provides.            |
 | [`examples/`](examples)                            | Complete apps.                                                     |
 | [`skills/vbf-apps/`](skills/vbf-apps)              | An [Agent Skill](https://agentskills.io) that teaches agents to write VBF. |
@@ -61,9 +61,10 @@ npm ci
 npm test
 ```
 
-It runs every pack's examples, checks the example apps and the files the skill shows, confirms that every rule has
-a problem on the specification's list and an example that fails with it, and checks the block contracts against
-OpenAPI 3.1 and every call made to them.
+It fetches the other official packs at the commits [`tools/packs.json`](tools/packs.json) pins and runs every pack's
+examples against this core pack. It checks the example apps and the files the skill shows, confirms that every rule of
+the core pack has a problem on the specification's list and an example that fails with it, and checks the block
+contracts against OpenAPI 3.1 and every call made to them.
 
 ## Part of Verifiable Formats
 
