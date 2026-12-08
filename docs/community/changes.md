@@ -15,4 +15,4 @@ catches it.
 ## Draft and published
 
 Version 0 is a draft. While it is, it may change in any way. When version 1 is published, the format and the official
-packs follow [Versions](/vbf/specification/v0/versions).
+packs follow [Versions](../specification/v0/versions).

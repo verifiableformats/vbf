@@ -34,7 +34,7 @@ A new area is a new pack and changes nothing in the core. A new target is a new 
 
 - **File**: a file in this format.
 - **Pack**: a folder of kinds, rules and examples for one area, with an id and a version, such as `food@0.1.0`. The
-  folder layout is defined by the [verifier specification](https://verifiableformats.org/verifier/).
+  folder layout is defined by the [verifier specification](https://github.com/verifiableformats/verifier/blob/main/docs/specification/v0/packs.md).
 - **Kind**: a type of part or of record, written `pack:Kind`, such as `app:Screen` or `food:MenuItem`.
 - **Checker**: a program that tells whether a file may run and, if not, why. The verifier, run with the packs the file
   uses, is a checker.

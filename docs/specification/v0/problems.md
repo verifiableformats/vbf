@@ -11,7 +11,7 @@ must fail, in its pack's `examples/fail/`.
 When the file or a part does not have the shape of its kind, the checker reports the pack's shape code and stops
 there: the other problems are looked for once the shapes are right. Problems of the checking itself, such as a
 pack that cannot be found (`verifier.pack`) or a kind no pack declares (`verifier.kind`), have the
-[verifier's codes](https://verifiableformats.org/verifier/).
+[verifier's codes](https://github.com/verifiableformats/verifier/blob/main/docs/specification/v0/report.md).
 
 ## core
 
