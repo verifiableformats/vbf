@@ -64,3 +64,15 @@ pack that cannot be found (`verifier.pack`) or a kind no pack declares (`verifie
 | `food.cart.tables` | The cart does not take its tables from an entity of tables. |
 | `food.kitchen.orders` | The kitchen does not show an entity of orders. |
 | `food.kitchen.staff` | The kitchen is on a screen anyone can open without signing in. |
+
+## country-br
+
+| Code | The problem |
+| ---- | ----------- |
+| `country-br.shape` | A business or an item's tax data does not have the fields of its kind, such as a CNPJ with punctuation, a state that does not exist or a CFOP of a sale to another state. |
+| `country-br.business.one` | A file for a place in Brazil has exactly one entity of kind `country-br:Business`, with one record. |
+| `country-br.sale.fiscal` | The file takes payments but does not need the fiscal block, so its sales would have no NFC-e. |
+| `country-br.item.tax` | The item is sold with a fiscal document but has no tax data (`country-br:ItemTax`). |
+| `country-br.item.tax-unknown` | The tax data is for an item the menu does not have. |
+| `country-br.item.icms` | The ICMS situation does not fit the business's tax regime: a CSOSN under Simples Nacional or MEI, a CST otherwise. |
+| `country-br.privacy.contact` | The file signs people in or takes payments, but the business names no contact for questions about personal data. |

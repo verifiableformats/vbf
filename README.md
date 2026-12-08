@@ -34,6 +34,7 @@ live here until they have maintainers of their own:
 | [`core`](packs/core)      | The shape of any file, actions, expressions and the links by id.  |
 | [`app`](packs/app)        | Screens, texts, buttons and lists.                                |
 | [`food`](packs/food)      | Menus, options, tables, orders, a cart and a kitchen.             |
+| [`country-br`](packs/country-br) | Brazil: the business, NFC-e for each sale, item tax data and LGPD. |
 
 ## What is in this repository
 
