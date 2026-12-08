@@ -63,6 +63,15 @@
     "origin": "VBF 0: a file declares every block it calls, so the runtime can provide it before it runs."
   },
   {
+    "id": "core.action.operation",
+    "strength": "craft",
+    "target": "core:Action",
+    "phase": "references",
+    "check": "!has(self.call) || self.call in operations || !operations.exists(o, o.startsWith(self.call.split('.')[0] + '.'))",
+    "says": "The action calls an operation its block does not have.",
+    "origin": "VBF 0: a call names an operation of the block's OpenAPI contract in blocks/."
+  },
+  {
     "id": "core.expression.syntax",
     "strength": "craft",
     "target": "core:Expression",

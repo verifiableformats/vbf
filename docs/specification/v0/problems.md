@@ -25,6 +25,7 @@ pack that cannot be found (`verifier.pack`) or a kind no pack declares (`verifie
 | `core.record.duplicate-id` | Another record of the same entity has the same id. |
 | `core.action.go` | The action goes to a part that does not exist. |
 | `core.action.need` | The action calls a block the file does not list in needs. |
+| `core.action.operation` | The action calls an operation its block does not have. |
 | `core.expression.syntax` | The expression is not valid CEL. |
 
 ## app

@@ -131,6 +131,12 @@
       "valid": false,
       "problems": ["core.action.need"],
       "note": "An action that calls a block the file does not need."
+    },
+    {
+      "file": "fail/action-call-operation-unknown.vbf.json",
+      "valid": false,
+      "problems": ["core.action.operation"],
+      "note": "An action that calls an operation its block does not have."
     }
   ]
 }
