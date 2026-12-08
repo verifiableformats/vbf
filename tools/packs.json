@@ -1,0 +1,19 @@
+{
+  "packs": [
+    {
+      "id": "app",
+      "repository": "https://github.com/verifiableformats/vbf-pack-app",
+      "commit": "8c96266309b642db2cd03bdb4066dc169f673d95"
+    },
+    {
+      "id": "food",
+      "repository": "https://github.com/verifiableformats/vbf-pack-food",
+      "commit": "a5672af576731a0483477d1e91df3cbc0b85904a"
+    },
+    {
+      "id": "country-br",
+      "repository": "https://github.com/verifiableformats/vbf-pack-country-br",
+      "commit": "197ad73c2c3053483ae4dd05a810d0b83bc6b767"
+    }
+  ]
+}
