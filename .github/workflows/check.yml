@@ -20,6 +20,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: "24"
+          cache: npm
       - uses: dtolnay/rust-toolchain@stable
       - uses: actions/cache@v6
         with:
@@ -29,4 +30,5 @@ jobs:
         run: |
           command -v verify || cargo install --locked --git https://github.com/verifiableformats/verifier \
             --rev "$VERIFIER_REV" vf-verifier-cli
+      - run: npm ci
       - run: npm test

@@ -15,7 +15,7 @@ packs/food/
 ```
 
 The exact fields of `pack.json` and `rules.json` are defined by the
-[verifier specification](https://verifiableformats.org/verifier/).
+[verifier specification](https://github.com/verifiableformats/verifier/blob/main/docs/specification/v0/packs.md).
 
 ## Kinds
 

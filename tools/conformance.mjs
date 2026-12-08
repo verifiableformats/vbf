@@ -4,6 +4,9 @@
 // 2. The example apps, and every file a skill shows, pass `verify check`.
 // 3. Every rule has a problem on the specification's problems page and at least one example that must fail with it,
 //    and every example file is listed in its pack's cases.
+// 4. Every block contract is valid OpenAPI 3.1 and takes JSON objects, the blocks are the ones a file may need, the
+//    core pack knows each operation, and every call in the example apps and the skills names an operation and sends
+//    what it takes: its parameters and the fields of its body, by name. The skill's reference lists the same.
 //
 // The verifier is taken from $VERIFY, or `verify` on the PATH. Run with `node tools/conformance.mjs`.
 
@@ -12,6 +15,7 @@ import { readdirSync, readFileSync, writeFileSync, mkdtempSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join, relative } from "node:path";
 import { tmpdir } from "node:os";
+import { Validator } from "@seriousme/openapi-schema-validator";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const packsDir = join(root, "packs");
@@ -45,6 +49,7 @@ for (const pack of packs) {
 
 // 2. Example apps and the files skills show.
 const examples = files(join(root, "examples"), ".vbf.json");
+const apps = examples.map((file) => ({ label: relative(root, file), text: readFileSync(file, "utf8") }));
 for (const file of examples) checkFile(file, relative(root, file));
 const scratch = mkdtempSync(join(tmpdir(), "vbf-skill-"));
 let shown = 0;
@@ -54,6 +59,7 @@ for (const file of files(join(root, "skills"), ".md")) {
     shown += 1;
     const copy = join(scratch, `shown-${shown}.vbf.json`);
     writeFileSync(copy, block[1]);
+    apps.push({ label: `${relative(root, file)} (file ${shown})`, text: block[1] });
     checkFile(copy, `${relative(root, file)} (file ${shown})`);
   }
 }
@@ -85,9 +91,90 @@ for (const pack of packs) {
   }
 }
 
+// 4. Block contracts, the core pack and the calls agree.
+const blocksDir = join(root, "blocks");
+const contracts = readdirSync(blocksDir).filter((name) => name.endsWith(".openapi.json")).sort();
+const requests = new Map();
+for (const name of contracts) {
+  const block = name.slice(0, -".openapi.json".length);
+  const document = JSON.parse(readFileSync(join(blocksDir, name), "utf8"));
+  const result = await new Validator().validate(document);
+  if (!result.valid) failures.push(`blocks/${name}: ${JSON.stringify(result.errors)}`);
+  if (document.openapi !== "3.1.1") failures.push(`blocks/${name}: openapi is ${document.openapi}, not 3.1.1`);
+  const resolve = (schema) =>
+    schema?.$ref ? document.components.schemas[schema.$ref.replace("#/components/schemas/", "")] : schema;
+  for (const item of Object.values(document.paths ?? {})) {
+    for (const operation of Object.values(item)) {
+      if (typeof operation !== "object" || !operation.operationId) continue;
+      const call = `${block}.${operation.operationId}`;
+      if (!/^[a-z]+\.[a-z][a-z0-9_]{0,39}$/.test(call)) failures.push(`blocks/${name}: ${call} is not a call name`);
+      if (requests.has(call)) failures.push(`blocks/${name}: ${call} twice`);
+      // What `with` may hold: the parameters, by name, and the fields of a JSON object body.
+      const fields = new Map();
+      for (const parameter of [...(item.parameters ?? []), ...(operation.parameters ?? [])]) {
+        fields.set(parameter.name, parameter.required === true);
+      }
+      const content = operation.requestBody?.content ?? {};
+      if (Object.keys(content).some((type) => type !== "application/json")) {
+        failures.push(`blocks/${name}: ${call} takes a body that is not application/json`);
+      }
+      const body = resolve(content["application/json"]?.schema);
+      if (body && body.type !== "object") failures.push(`blocks/${name}: ${call} takes a body that is not an object`);
+      for (const field of Object.keys(body?.properties ?? {})) {
+        if (fields.has(field)) failures.push(`blocks/${name}: ${call} has ${field} as a parameter and in its body`);
+        fields.set(field, (body.required ?? []).includes(field));
+      }
+      requests.set(call, fields);
+    }
+  }
+}
+const schema = JSON.parse(readFileSync(join(packsDir, "core", "vbf-0.schema.json"), "utf8"));
+const needs = [...schema.properties.needs.items.enum].sort();
+const blocks = contracts.map((name) => name.slice(0, -".openapi.json".length));
+if (needs.join() !== blocks.join()) failures.push(`blocks: contracts ${blocks} differ from what needs allows, ${needs}`);
+const core = JSON.parse(readFileSync(join(packsDir, "core", "pack.json"), "utf8"));
+const known = core.values?.find((value) => value.name === "operations")?.is ?? "";
+const listed = [...known.matchAll(/'([a-z]+\.[a-z0-9_]+)'/g)].map((match) => match[1]).sort();
+if (listed.join() !== [...requests.keys()].sort().join()) {
+  failures.push(`packs/core: the operations value lists ${listed}, the contracts have ${[...requests.keys()].sort()}`);
+}
+const reference = readFileSync(join(root, "skills", "vbf-apps", "references", "format.md"), "utf8");
+for (const [call, fields] of requests) {
+  const cell = [...fields].map(([field, required]) => (required ? `**\`${field}\`**` : `\`${field}\``)).join(", ");
+  const row = reference.split("\n").find((line) => line.startsWith(`| \`${call}\` `));
+  if (row?.split("|")[2].trim() !== cell) failures.push(`skills/vbf-apps/references/format.md: ${call} takes ${cell || "nothing"}`);
+}
+let calls = 0;
+const callsIn = (value) =>
+  Array.isArray(value)
+    ? value.flatMap(callsIn)
+    : value && typeof value === "object"
+      ? [...(typeof value.call === "string" ? [value] : []), ...Object.values(value).flatMap(callsIn)]
+      : [];
+for (const app of apps) {
+  for (const action of callsIn(JSON.parse(app.text))) {
+    calls += 1;
+    if (!requests.has(action.call)) {
+      failures.push(`${app.label}: ${action.call} is no operation of a block`);
+      continue;
+    }
+    const fields = requests.get(action.call);
+    const sent = Object.keys(action.with ?? {});
+    for (const field of sent) {
+      if (!fields.has(field)) failures.push(`${app.label}: ${action.call} takes no ${field}`);
+    }
+    for (const [field, required] of fields) {
+      if (required && !sent.includes(field)) failures.push(`${app.label}: ${action.call} needs ${field}`);
+    }
+  }
+}
+
 for (const failure of failures) console.error(failure);
 if (failures.length) {
   console.error(`${failures.length} problems`);
   process.exit(1);
 }
-console.log(`ok: ${packs.length} packs, ${rules} rules, ${cases} cases, ${examples.length} examples, ${shown} files in skills`);
+console.log(
+  `ok: ${packs.length} packs, ${rules} rules, ${cases} cases, ${examples.length} examples, ${shown} files in skills, ` +
+    `${contracts.length} blocks, ${requests.size} operations, ${calls} calls`,
+);

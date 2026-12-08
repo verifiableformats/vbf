@@ -1,4 +1,4 @@
-# Proposes updates of the actions once a month, in one pull request.
+# Proposes updates of the actions and of the npm tools once a month, one pull request each.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -7,4 +7,11 @@ updates:
       interval: monthly
     groups:
       actions:
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      tools:
         patterns: ["*"]

@@ -23,6 +23,32 @@ Ids: 1 to 40 of `a`-`z`, `0`-`9` and `-`. Entity names: a capital, then letters 
 - Action: `{ "go": "screen-id" }`, `{ "back": true }` or `{ "call": "block.operation", "with": { "name": <expression> } }`.
 - Expression: `{ "expr": "order.total" }`, in CEL. A `food:Cart` gives `order`.
 
+## Blocks and their operations
+
+`with` holds the operation's parameters and the fields of its request, by name; the required ones are in bold.
+
+| Call              | `with`                                | What it does |
+| ----------------- | ------------------------------------- | ------------ |
+| `auth.sign_in`    | **`role`**                            | Start signing a person in for a role. |
+| `auth.sign_out`   |                                       | End the person's session. |
+| `auth.me`         |                                       | Who is signed in. |
+| `data.list`       | **`entity`**                          | The records of an entity the person may read. |
+| `data.create`     | **`entity`**, **`record`**            | Make a record. |
+| `data.get`        | **`entity`**, **`id`**                | One record. |
+| `data.update`     | **`entity`**, **`id`**, **`changes`** | Change a record with the operations of a JSON Patch (RFC 6902). |
+| `data.delete`     | **`entity`**, **`id`**                | Remove a record. |
+| `orders.place`    | **`table`**, **`lines`**              | Place an order for a table. |
+| `orders.list`     | `table`, `status`                     | The orders the person may read, oldest first. |
+| `orders.get`      | **`order`**                           | One order. |
+| `orders.advance`  | **`order`**, **`status`**             | Move an order to its next status in the kitchen. |
+| `orders.cancel`   | **`order`**, **`reason`**             | Cancel an order that is not paid. |
+| `payments.charge` | **`amount`**, `order`, `method`       | Charge an amount, and an order when one is given. |
+| `payments.get`    | **`charge`**                          | One charge and its status. |
+| `payments.refund` | **`charge`**, `amount`                | Give back all or part of a paid charge. |
+| `fiscal.issue`    | **`order`**, `buyer`                  | Issue the fiscal document of a paid order. |
+| `fiscal.get`      | **`document`**                        | One document and its status. |
+| `fiscal.cancel`   | **`document`**, **`reason`**          | Cancel an issued document, within the time the country allows. |
+
 ## app
 
 | Kind         | Required                      | Optional                |

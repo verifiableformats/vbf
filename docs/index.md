@@ -24,12 +24,12 @@ chose, a total that forgets an extra. Tested pieces and a checker that knows the
 
 ## VBF and VPF
 
-[VPF](https://verifiableplanformat.org) is the plan: the steps, who does them and what proves each is done. VBF is what
+[VPF](https://verifiableformats.org/vpf/) is the plan: the steps, who does them and what proves each is done. VBF is what
 a step builds. A plan's step that builds an app is proven by checking its VBF file with the
-[verifier](https://verifiableformats.org/verifier/).
+[verifier](https://github.com/verifiableformats/verifier).
 
 ## Next
 
-- [Your first app](/vbf/guides/first-app)
-- [Write a pack](/vbf/guides/write-a-pack)
-- [The specification](/vbf/specification/v0/)
+- [Your first app](./guides/first-app)
+- [Write a pack](./guides/write-a-pack)
+- [The specification](./specification/v0/)

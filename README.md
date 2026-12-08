@@ -34,6 +34,7 @@ live here until they have maintainers of their own:
 | [`core`](packs/core)      | The shape of any file, actions, expressions and the links by id.  |
 | [`app`](packs/app)        | Screens, texts, buttons and lists.                                |
 | [`food`](packs/food)      | Menus, options, tables, orders, a cart and a kitchen.             |
+| [`country-br`](packs/country-br) | Brazil: the business, NFC-e for each sale, item tax data and LGPD. |
 
 ## What is in this repository
 
@@ -41,6 +42,7 @@ live here until they have maintainers of their own:
 | -------------------------------------------------- | ------------------------------------------------------------------ |
 | [`docs/specification/v0/`](docs/specification/v0)  | The specification of version 0, one page per part.                 |
 | [`packs/`](packs)                                  | The official packs: kinds, rules and examples that must pass or fail. |
+| [`blocks/`](blocks)                                | The OpenAPI contracts of the blocks a runtime provides.            |
 | [`examples/`](examples)                            | Complete apps.                                                     |
 | [`skills/vbf-apps/`](skills/vbf-apps)              | An [Agent Skill](https://agentskills.io) that teaches agents to write VBF. |
 | [`docs/`](docs)                                    | The text of [verifiableformats.org/vbf](https://verifiableformats.org/vbf). |
@@ -55,11 +57,13 @@ Files and packs are checked by the [verifier](https://github.com/verifiableforma
 on the path and Node.js 20 or later:
 
 ```sh
+npm ci
 npm test
 ```
 
-It runs every pack's examples, checks the example apps and the files the skill shows, and confirms that every rule has
-a problem on the specification's list and an example that fails with it.
+It runs every pack's examples, checks the example apps and the files the skill shows, confirms that every rule has
+a problem on the specification's list and an example that fails with it, and checks the block contracts against
+OpenAPI 3.1 and every call made to them.
 
 ## Part of Verifiable Formats
 

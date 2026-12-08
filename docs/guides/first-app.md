@@ -23,7 +23,7 @@ Save this as `hello.vbf.json`:
 
 ## 2. Check it
 
-Check the file with the [verifier](https://verifiableformats.org/verifier/) and the packs of this repository:
+Check the file with the [verifier](https://github.com/verifiableformats/verifier) and the packs of this repository:
 
 ```sh
 verify check hello.vbf.json --pack packs/core --packs packs

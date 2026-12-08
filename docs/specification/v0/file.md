@@ -36,8 +36,20 @@ A checker MUST refuse a file whose pack it cannot find at the pinned version, an
 
 ## Blocks
 
-`needs` lists the blocks the runtime must provide before the file runs. Each block has an open contract, so that any
-runtime can provide it. An action that calls a block MUST name one the file needs ([Actions](./actions#call)).
+`needs` lists the blocks the runtime must provide before the file runs. Each block has an open contract in
+[OpenAPI 3.1](https://spec.openapis.org/oas/v3.1.1), so that any runtime can provide it. An action that calls a block
+MUST name one the file needs and one of its operations ([Actions](./actions#call)).
+
+| Block      | What it does                                                          | Operations                                   |
+| ---------- | --------------------------------------------------------------------- | -------------------------------------------- |
+| `auth`     | Signs people in and out, and says who is signed in with which roles.  | `sign_in`, `sign_out`, `me`                  |
+| `data`     | Keeps the records of the file's entities, checking every write.       | `list`, `create`, `get`, `update`, `delete`  |
+| `orders`   | Takes table orders, prices them from the menu, moves them through the kitchen. | `place`, `list`, `get`, `advance`, `cancel` |
+| `payments` | Charges people through the place's payment provider, and refunds them. | `charge`, `get`, `refund`                   |
+| `fiscal`   | Issues the fiscal document a sale needs in the place's country.       | `issue`, `get`, `cancel`                     |
+
+The contracts are in the [`blocks/`](https://github.com/verifiableformats/vbf/tree/main/blocks) folder of the
+repository. A runtime that provides a block MUST implement every operation of its contract.
 
 ## Example
 

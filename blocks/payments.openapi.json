@@ -1,0 +1,386 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "VBF payments block",
+    "version": "0.1.0",
+    "summary": "Charges people through the payment provider of the place, and refunds them.",
+    "description": "The payments block of the Verifiable Build Format. A file calls an operation as `payments.<operationId>`, and the fields of `with` become its parameters and the fields of its request body, by name. A runtime that lists `payments` in what it provides implements every operation here.",
+    "license": {
+      "name": "Apache-2.0",
+      "identifier": "Apache-2.0"
+    }
+  },
+  "security": [
+    {
+      "session": []
+    }
+  ],
+  "paths": {
+    "/charges": {
+      "post": {
+        "operationId": "charge",
+        "summary": "Charge an amount, and an order when one is given.",
+        "description": "The runtime works out the amount when the file runs, from data it keeps, such as order.total. When the charge is paid, its order becomes paid. Card numbers never pass through the runtime: the provider takes them.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "amount"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "amount": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100000000,
+                    "description": "Whole cents of the place's currency."
+                  },
+                  "order": {
+                    "type": "string"
+                  },
+                  "method": {
+                    "$ref": "#/components/schemas/Method"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The charge, waiting for the person to pay.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Charge"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is not what the operation takes.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The person is not signed in.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such thing.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The thing is not in a state that allows this.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The request breaks a rule of the file's packs.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/charges/{charge}": {
+      "parameters": [
+        {
+          "name": "charge",
+          "in": "path",
+          "required": true,
+          "description": "The id of the charge.",
+          "schema": {
+            "$ref": "#/components/schemas/Id"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "get",
+        "summary": "One charge and its status.",
+        "responses": {
+          "200": {
+            "description": "The charge.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Charge"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The person is not signed in.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The person's role may not do this.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such thing.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/charges/{charge}/refund": {
+      "parameters": [
+        {
+          "name": "charge",
+          "in": "path",
+          "required": true,
+          "description": "The id of the charge.",
+          "schema": {
+            "$ref": "#/components/schemas/Id"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "refund",
+        "summary": "Give back all or part of a paid charge.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "amount": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100000000,
+                    "description": "Whole cents to give back; all of it when left out."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The charge.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Charge"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is not what the operation takes.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The person is not signed in.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The person's role may not do this.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such thing.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The thing is not in a state that allows this.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Id": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]{0,39}$"
+      },
+      "Charge": {
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "amount",
+          "method"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "paid",
+              "failed",
+              "expired",
+              "refunded"
+            ]
+          },
+          "amount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000,
+            "description": "Whole cents of the place's currency."
+          },
+          "refunded": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000,
+            "description": "Whole cents of the place's currency."
+          },
+          "method": {
+            "$ref": "#/components/schemas/Method"
+          },
+          "order": {
+            "type": "string",
+            "description": "The order the charge pays, if any."
+          },
+          "pix": {
+            "type": "object",
+            "description": "For a Pix charge: what the person pays with.",
+            "required": [
+              "code",
+              "expires_at"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "The Pix copy-and-paste code, also drawn as a QR code."
+              },
+              "expires_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          },
+          "checkout_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "For a card charge: where the person enters the card, at the payment provider."
+          }
+        }
+      },
+      "Method": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]{0,39}$",
+        "description": "How the person pays, such as pix, card or cash. The country pack of the place says which methods exist there; when left out, the person chooses."
+      },
+      "Problem": {
+        "type": "object",
+        "description": "A problem, as RFC 9457 problem details.",
+        "required": [
+          "type",
+          "title"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "description": "The stable code of the problem, such as orders.closed."
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "session": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "The access token of the person's session, from the runtime's OpenID Connect sign-in."
+      }
+    }
+  }
+}

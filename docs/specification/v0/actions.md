@@ -23,9 +23,12 @@ else, the runtime asks them to sign in.
 ## Call
 
 `call` is `block.operation`, such as `payments.charge`. The block MUST be one the file lists in `needs`, so that the
-runtime provides it before the file runs. Each block's contract lists its operations and what they take.
+runtime provides it before the file runs, and the operation MUST be an `operationId` of the block's
+[contract](./file#blocks).
 
-`with` is an object of the values the operation takes, each an [expression](./expressions):
+`with` holds the operation's parameters and the fields of its JSON request body, by name, each an
+[expression](./expressions). A contract never gives a parameter and a body field the same name. The runtime works the
+values out when the action happens and sends them; it refuses a request that does not match the contract.
 
 ```json
 { "call": "payments.charge", "with": { "amount": { "expr": "order.total" } } }
