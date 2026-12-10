@@ -44,8 +44,11 @@ A new area is a new pack and changes nothing in the core. A new target is a new 
 
 ## The official packs
 
-| Pack                          | Kinds                                                        |
-| ----------------------------- | ------------------------------------------------------------ |
-| [`core`](./parts#the-core-pack) | `Action`, `Expression`. Always applies.                   |
-| `app`                         | `Screen`, `Text`, `Button`, `List`.                         |
-| `food`                        | `MenuItem`, `Modifier`, `Table`, `Order`, `Menu`, `Cart`, `Kitchen`. |
+Packs come in four layers, core, interface, domain and country, and anyone may publish one: see [Packs](./packs).
+
+| Pack                            | Layer     | Kinds                                                                |
+| ------------------------------- | --------- | -------------------------------------------------------------------- |
+| [`core`](./parts#the-core-pack) | Core      | `Action`, `Expression`. Always applies.                              |
+| `app`                           | Interface | `Screen`, `Text`, `Button`, `List`.                                  |
+| `food`                          | Domain    | `MenuItem`, `Modifier`, `Table`, `Order`, `Menu`, `Cart`, `Kitchen`. |
+| `country-br`                    | Country   | `Business`, `ItemTax`.                                               |
