@@ -31,6 +31,9 @@ it as one.
 [Semantic Versioning](https://semver.org): `app@0.1.0`, never `app` or `app@0.1`. The core pack always applies and is
 not listed. A pack also brings the packs it depends on, such as `food`, which depends on `core` and `app`.
 
+A pack published by someone other than the VBF maintainers has its publisher before its area, joined by a dot, as in
+`maria.sushi@0.2.0`, and so do its kinds, as in `maria.sushi:Roll`. See [Packs](./packs#ids).
+
 A kind MUST come from a pack the check loads: `core`, a pack the file lists in `uses`, or a pack one of them depends on.
 A checker MUST refuse a file whose pack it cannot find at the pinned version, and a kind no loaded pack declares.
 
