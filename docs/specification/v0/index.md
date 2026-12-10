@@ -49,6 +49,8 @@ Packs come in four layers, core, interface, domain and country, and anyone may p
 | Pack                            | Layer     | Kinds                                                                |
 | ------------------------------- | --------- | -------------------------------------------------------------------- |
 | [`core`](./parts#the-core-pack) | Core      | `Action`, `Expression`. Always applies.                              |
-| `app`                           | Interface | `Screen`, `Text`, `Button`, `List`.                                  |
+| `app`                           | Interface | `Screen`, `Text`, `Image`, `Button`, `List`, `TextField`, `Choice`, `DateField`, `CheckBox`, `Row`, `Column`, `Card`, `Tabs`. |
+| `workspace`                     | Interface | `Table`, `Board`, `Calendar`, `Metric`.                              |
 | `food`                          | Domain    | `MenuItem`, `Modifier`, `Table`, `Order`, `Menu`, `Cart`, `Kitchen`. |
+| `content`                       | Domain    | `Post`, `Channel`.                                                   |
 | `country-br`                    | Country   | `Business`, `ItemTax`.                                               |

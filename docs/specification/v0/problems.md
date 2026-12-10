@@ -41,5 +41,7 @@ Every other pack lists its problems in its own README, beside the examples that 
 | Pack | Its problems |
 | ---- | ------------ |
 | `app` | [vbf-pack-app](https://github.com/verifiableformats/vbf-pack-app#problems) |
+| `workspace` | [vbf-pack-workspace](https://github.com/verifiableformats/vbf-pack-workspace#problems) |
 | `food` | [vbf-pack-food](https://github.com/verifiableformats/vbf-pack-food#problems) |
+| `content` | [vbf-pack-content](https://github.com/verifiableformats/vbf-pack-content#problems) |
 | `country-br` | [vbf-pack-country-br](https://github.com/verifiableformats/vbf-pack-country-br#problems) |
