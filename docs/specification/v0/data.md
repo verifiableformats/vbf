@@ -16,6 +16,8 @@ pack, or its own fields. The runtime keeps the records and checks every write ag
 | -------- | ----------------- | -------------------------------------------------------------------------- |
 | `kind`   | `kind` or `fields` | The kind of its records, such as `food:MenuItem`.                         |
 | `fields` | `kind` or `fields` | The fields of its records, when no pack's kind describes them.            |
+| `links`  | no                | Fields that hold the id of a record of another entity. See [Links](#links). |
+| `labels` | no                | Words a person reads for the values of a field. See [Labels](#labels).     |
 | `access` | no                | `read` and `write`: the roles that may read and write its records.         |
 
 An entity without `access` is read and written only by the runtime. In `access`, `anyone` stands for every person,
@@ -48,6 +50,40 @@ reading list, the entity declares its fields. Each is named like a state value, 
 
 A checker refuses a record with a field the entity does not declare, without a required one, or with a value its field
 does not allow. The runtime also checks the type and the format of every value it writes.
+
+## Links
+
+A field can hold the id of a record of another entity, such as the shelf a book is on. `links` names those fields, each
+with the entity it points to:
+
+```json
+{
+  "Book": {
+    "kind": "library:Book",
+    "links": { "shelf": "Shelf" }
+  }
+}
+```
+
+A checker refuses a link to an entity the file does not declare, and a record in the file that links to a record that
+is not in the file. The runtime refuses to write a link to a record it does not have. A part that shows a linked field
+shows the record it points to by its `name`, else its `title`, else its `label`, and its id only when it has none.
+
+## Labels
+
+A field can take a few values that are short codes, such as `to-read`. `labels` gives the words a person reads for each:
+
+```json
+{
+  "Book": {
+    "kind": "library:Book",
+    "labels": { "status": { "to-read": "To read", "reading": "Reading", "read": "Read" } }
+  }
+}
+```
+
+Every part that shows the field, and every choice of its value, uses these words. A value without a label is shown as
+it is.
 
 ## Roles
 

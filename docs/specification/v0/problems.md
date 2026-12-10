@@ -26,6 +26,8 @@ pack that cannot be found (`verifier.pack`) or a kind no pack declares (`verifie
 | `core.record.field` | The record has a field its entity does not declare. |
 | `core.record.required` | The record lacks a field its entity requires. |
 | `core.record.value` | The record has a value its field does not allow. |
+| `core.link.entity` | A field links to an entity the file does not declare. |
+| `core.link.record` | The record links to a record that is not in the file. |
 | `core.action.go` | The action goes to a part that does not exist. |
 | `core.action.need` | The action calls a block the file does not list in needs. |
 | `core.action.operation` | The action calls an operation its block does not have. |

@@ -255,6 +255,23 @@
       "valid": false,
       "problems": ["core.shape"],
       "note": "A field named id, which every record already has."
+    },
+    {
+      "file": "pass/links.vbf.json",
+      "valid": true,
+      "note": "A field that links to a record of another entity, and words for the values of a field."
+    },
+    {
+      "file": "fail/link-entity-unknown.vbf.json",
+      "valid": false,
+      "problems": ["core.link.entity"],
+      "note": "A field links to an entity the file does not declare."
+    },
+    {
+      "file": "fail/link-record-unknown.vbf.json",
+      "valid": false,
+      "problems": ["core.link.record"],
+      "note": "A record links to a record that is not in the file."
     }
   ]
 }

@@ -80,6 +80,28 @@
               }
             }
           },
+          "links": {
+            "description": "Fields that hold the id of a record of another entity, each with the name of that entity.",
+            "type": "object",
+            "minProperties": 1,
+            "maxProperties": 20,
+            "propertyNames": { "pattern": "^[a-z][a-z0-9_]{0,39}$" },
+            "additionalProperties": { "$ref": "#/$defs/entity" }
+          },
+          "labels": {
+            "description": "The words a person reads for the values of a field, by field and then by value.",
+            "type": "object",
+            "minProperties": 1,
+            "maxProperties": 20,
+            "propertyNames": { "pattern": "^[a-z][a-z0-9_]{0,39}$" },
+            "additionalProperties": {
+              "type": "object",
+              "minProperties": 1,
+              "maxProperties": 50,
+              "propertyNames": { "minLength": 1, "maxLength": 60 },
+              "additionalProperties": { "$ref": "#/$defs/text" }
+            }
+          },
           "access": {
             "type": "object",
             "additionalProperties": false,
