@@ -8,14 +8,15 @@ guide.
 
 A pack is an interface pack (parts a person uses), a domain pack (the records and rules of one area of work) or a
 country pack (what one country's law asks). It may depend only on packs of its own layer or below, so pick the lowest
-layer that fits: a kanban board that shows any record is an interface part; the posts it shows belong to a domain. The
-[Packs](../specification/v0/packs) page has the layers, the ids and how a pack is published.
+layer that fits, and write it in `pack.json` `layer`: a kanban board that shows any record is an interface part; the
+posts it shows belong to a domain. The [Packs](../specification/v0/packs) page has the layers, the ids and how a pack
+is published.
 
 ## The folder
 
 ```
 vbf-pack-food/
-├── pack.json      id, version, the packs it depends on, its kinds, where they are, its values
+├── pack.json      id, version, layer, the packs it depends on, its kinds, where they are, its values
 ├── kinds/         one JSON Schema per kind
 ├── rules.json     the rules, each a CEL check with a strength, a sentence and an origin
 ├── examples/      cases.json, with files in pass/ and fail/

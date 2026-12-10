@@ -28,8 +28,9 @@ Every pack belongs to one layer, and a pack MAY depend only on packs of its own 
 - **Country packs** give the records and the rules that a country's law asks for: taxes, fiscal documents, payment
   methods, personal data. Their rules have the strength `law`. See [Country packs](./country-packs).
 
-A pack depends on the packs below it in `pack.json` `depends`, with exact versions. A file lists in `uses` every pack
-whose kinds it names; the checker adds the packs those depend on.
+A pack says its layer in `pack.json` `layer`: `core`, `interface`, `domain` or `country`. It depends on the packs below
+it in `depends`, with exact versions, and the checker refuses a pack that depends on a pack of a higher layer. A file
+lists in `uses` every pack whose kinds it names; the checker adds the packs those depend on.
 
 ## Ids
 
