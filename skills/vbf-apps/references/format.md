@@ -12,11 +12,15 @@ writes with the official packs `core`, `app` and `food`.
 | `uses`    | no       | `["app@0.1.0", "food@0.1.0"]`: packs with exact versions.              |
 | `needs`   | no       | Blocks: `auth`, `data`, `orders`, `payments`, `fiscal`.                |
 | `roles`   | no       | `{ "staff": { "login": true, "says": "…" } }`. `anyone` is reserved.   |
-| `data`    | no       | `{ "Item": { "kind": "food:MenuItem", "access": { "read": [...], "write": [...] } } }` |
+| `data`    | no       | `{ "Item": { "kind": "food:MenuItem", "access": { "read": [...], "write": [...] } } }`, or `"fields"` instead of `"kind"` |
 | `records` | no       | `{ "Item": [ { "id": "burger", … } ] }`: records each entity starts with. |
 | `parts`   | yes      | 1 to 1000 parts, each `{ "id", "kind", … }`.                           |
 
 Ids: 1 to 40 of `a`-`z`, `0`-`9` and `-`. Entity names: a capital, then letters and digits.
+
+Use a pack's kind when one fits. Otherwise an entity declares `fields`: `{ "title": { "type": "string", "required": true },
+"status": { "type": "string", "values": ["draft", "done"] }, "due": { "type": "string", "format": "date" } }`. Field
+names are lowercase, never `id`; records have only declared fields, every required one, and only allowed values.
 
 ## Actions and expressions
 

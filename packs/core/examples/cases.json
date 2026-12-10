@@ -208,6 +208,53 @@
       "valid": false,
       "problems": ["core.shape"],
       "note": "Removing without saying which record."
+    },
+    {
+      "file": "pass/fields.vbf.json",
+      "valid": true,
+      "note": "An entity that declares its own fields, with records that have them."
+    },
+    {
+      "file": "fail/record-field-unknown.vbf.json",
+      "valid": false,
+      "problems": ["core.record.field"],
+      "note": "A record with a field its entity does not declare."
+    },
+    {
+      "file": "fail/record-field-missing.vbf.json",
+      "valid": false,
+      "problems": ["core.record.required"],
+      "note": "A record without a field its entity requires."
+    },
+    {
+      "file": "fail/record-field-value.vbf.json",
+      "valid": false,
+      "problems": ["core.record.value"],
+      "note": "A record whose value is not one its field allows."
+    },
+    {
+      "file": "fail/data-kind-and-fields.vbf.json",
+      "valid": false,
+      "problems": ["core.shape"],
+      "note": "An entity with a kind and its own fields at once."
+    },
+    {
+      "file": "fail/data-field-type.vbf.json",
+      "valid": false,
+      "problems": ["core.shape"],
+      "note": "A field of a type JSON Schema does not have."
+    },
+    {
+      "file": "fail/data-field-name.vbf.json",
+      "valid": false,
+      "problems": ["core.shape"],
+      "note": "A field named with a capital letter."
+    },
+    {
+      "file": "fail/data-field-id.vbf.json",
+      "valid": false,
+      "problems": ["core.shape"],
+      "note": "A field named id, which every record already has."
     }
   ]
 }

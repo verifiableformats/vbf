@@ -13,7 +13,7 @@
     "strength": "craft",
     "target": "/data/*",
     "phase": "references",
-    "check": "self.kind in kinds",
+    "check": "!has(self.kind) || self.kind in kinds",
     "says": "The entity's kind is in none of the packs the file uses.",
     "origin": "VBF 0: every kind comes from a pack the check loads."
   },
@@ -43,6 +43,33 @@
     "check": "size(root.records[path[0]].filter(r, r.id == self.id)) == 1",
     "says": "Another record of the same entity has the same id.",
     "origin": "VBF 0: records are linked by id."
+  },
+  {
+    "id": "core.record.field",
+    "strength": "craft",
+    "target": "/records/*/*",
+    "phase": "references",
+    "check": "!(path[0] in own_fields) || self.all(k, k == 'id' || k in root.data[path[0]].fields)",
+    "says": "The record has a field its entity does not declare.",
+    "origin": "VBF 0: an entity with its own fields accepts only those, so a mistyped field is told."
+  },
+  {
+    "id": "core.record.required",
+    "strength": "craft",
+    "target": "/records/*/*",
+    "phase": "references",
+    "check": "!(path[0] in own_fields) || root.data[path[0]].fields.all(k, !(has(root.data[path[0]].fields[k].required) && root.data[path[0]].fields[k].required) || k in self)",
+    "says": "The record lacks a field its entity requires.",
+    "origin": "VBF 0: a required field is in every record."
+  },
+  {
+    "id": "core.record.value",
+    "strength": "craft",
+    "target": "/records/*/*",
+    "phase": "references",
+    "check": "!(path[0] in own_fields) || root.data[path[0]].fields.all(k, !has(root.data[path[0]].fields[k].values) || !(k in self) || self[k] in root.data[path[0]].fields[k].values)",
+    "says": "The record has a value its field does not allow.",
+    "origin": "VBF 0: a field with values takes only those."
   },
   {
     "id": "core.action.go",
