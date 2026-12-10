@@ -1,6 +1,7 @@
 {
   "id": "core",
   "version": "0.1.0",
+  "layer": "core",
   "says": "The shape and the links of any VBF file.",
   "shape": { "schema": "vbf-0.schema.json", "code": "core.shape" },
   "kinds": { "Action": "kinds/Action.schema.json", "Expression": "kinds/Expression.schema.json" },
