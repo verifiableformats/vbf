@@ -12,6 +12,7 @@
       "kind": "app:Screen",
       "title": "Tables",
       "start": true,
+      "state": { "added": { "type": "boolean", "start": false } },
       "children": ["tables", "add", "help"]
     },
     {

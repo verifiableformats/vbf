@@ -61,12 +61,24 @@ Ids: 1 to 40 of `a`-`z`, `0`-`9` and `-`. Entity names: a capital, then letters 
 
 ## app
 
-| Kind         | Required                      | Optional                |
-| ------------ | ----------------------------- | ----------------------- |
-| `app:Screen` | `title`, `children`           | `start`, `role`         |
-| `app:Text`   | `text`                        |                         |
-| `app:Button` | `label` (up to 40), `on`      |                         |
-| `app:List`   | `source` (entity), `show` (1 to 4 field names) | `on_select` |
+| Kind            | Required                                       | Optional                                         |
+| --------------- | ---------------------------------------------- | ------------------------------------------------ |
+| `app:Screen`    | `title`, `children`                            | `start`, `role`, `state`                         |
+| `app:Text`      | `text` or `value` (expression)                 | `visible`                                        |
+| `app:Image`     | `src` (expression), `alt`                      | `visible`                                        |
+| `app:Button`    | `label` (up to 40), `on`                       | `enabled`, `visible`                             |
+| `app:List`      | `source` (entity), `show` (1 to 4 field names) | `on_select` (reads `item`), `visible`            |
+| `app:TextField` | `label`, `bind`                                | `input` (`text`, `long`, `number`), `check`, `enabled`, `visible` |
+| `app:Choice`    | `label`, `bind`, and `options` or `source` + `show` | `multiple`, `check`, `enabled`, `visible`   |
+| `app:DateField` | `label`, `bind`                                | `time`, `check`, `enabled`, `visible`            |
+| `app:CheckBox`  | `label`, `bind`                                | `enabled`, `visible`                             |
+| `app:Row`, `app:Column`, `app:Card` | `children`                 | `visible`                                        |
+| `app:Tabs`      | `tabs`: 2 to 8 of `{ "title", "child" }`       | `visible`                                        |
+
+- `state`: `{ "name": { "type": "string", "start": "" } }`, types from JSON Schema. Expressions read it as `state.name`.
+- `bind` and `set` are JSON Pointers into the state of the part's screen: `"/name"`. Declare the name first.
+- `check`: `[{ "must": { "expr": "size(state.name) > 0" }, "says": "Write a name." }]`.
+- A part sits in exactly one screen or container; containers never hold screens.
 
 ## food
 
