@@ -20,8 +20,9 @@ Read these before writing, since a file that breaks one does not run:
 - Every part has an `id` (lowercase letters, digits and `-`) and a `kind` from a pack in `uses`.
 - Exactly one screen has `"start": true`, and it has no `role` that signs in.
 - Every part but a screen is in the `children` of exactly one screen. Screens are never children.
-- A button's `on` is one action: `{ "go": "screen-id" }`, `{ "back": true }` or `{ "call": "block.operation" }`. A
-  called block is listed in `needs`, and the operation is one of its own (see the blocks in the format reference).
+- A button's `on` is one action, such as `{ "go": "screen-id" }`, `{ "back": true }`, `{ "save": "Entity", … }` or
+  `{ "call": "block.operation" }`, or a `do` list of two to ten of them (see the actions in the format reference). A
+  called block is listed in `needs`, and the operation is one of its own; `save` and `remove` need `data`.
 - Prices are whole cents: `2890`, never `28.90`. Every item costs more than 0.
 - A kitchen sits on a screen whose `role` signs in.
 - No field outside the format, anywhere: a mistyped field makes the file invalid.

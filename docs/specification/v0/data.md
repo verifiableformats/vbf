@@ -4,21 +4,50 @@
 This version may still change before it is published.
 :::
 
-A file declares its data as entities. Each entity has a name and one kind; the kind's schema gives the fields of its
-records. The runtime keeps the records and checks every write against the same kind and rules.
+A file declares its data as entities. Each entity has a name and either one kind, whose schema and rules come from a
+pack, or its own fields. The runtime keeps the records and checks every write against the same kind, fields and rules.
 
 ## Entities
 
 `data` is an object. Each field is an entity: its name is 1 to 40 letters and digits starting with a capital, such as
 `Item`, and its value is an object:
 
-| Field    | Required | Meaning                                                                    |
-| -------- | -------- | -------------------------------------------------------------------------- |
-| `kind`   | yes      | The kind of its records, such as `food:MenuItem`.                          |
-| `access` | no       | `read` and `write`: the roles that may read and write its records.         |
+| Field    | Required          | Meaning                                                                    |
+| -------- | ----------------- | -------------------------------------------------------------------------- |
+| `kind`   | `kind` or `fields` | The kind of its records, such as `food:MenuItem`.                         |
+| `fields` | `kind` or `fields` | The fields of its records, when no pack's kind describes them.            |
+| `access` | no                | `read` and `write`: the roles that may read and write its records.         |
 
 An entity without `access` is read and written only by the runtime. In `access`, `anyone` stands for every person,
 signed in or not.
+
+## Own fields
+
+A kind brings the rules of its area, so an entity SHOULD use one when a pack has it. When none does, such as a person's
+reading list, the entity declares its fields. Each is named like a state value, never `id`, and is an object:
+
+| Field      | Required | Meaning                                                                   |
+| ---------- | -------- | ------------------------------------------------------------------------- |
+| `type`     | yes      | A JSON Schema type: `string`, `number`, `integer`, `boolean`, `array` or `object`. |
+| `format`   | no       | For a string: `date`, `date-time`, `time`, `uri` or `email`.              |
+| `values`   | no       | The only values it may take.                                              |
+| `required` | no       | `true` when every record has it.                                          |
+| `says`     | no       | What it is, in a few words.                                               |
+
+```json
+{
+  "Book": {
+    "fields": {
+      "title": { "type": "string", "required": true },
+      "status": { "type": "string", "values": ["to-read", "reading", "read"], "required": true },
+      "finished": { "type": "string", "format": "date" }
+    }
+  }
+}
+```
+
+A checker refuses a record with a field the entity does not declare, without a required one, or with a value its field
+does not allow. The runtime also checks the type and the format of every value it writes.
 
 ## Roles
 

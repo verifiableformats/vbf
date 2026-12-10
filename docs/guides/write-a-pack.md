@@ -4,6 +4,13 @@ A pack brings the kinds of one area, the rules of that area and the examples tha
 repository of its own, and the [food pack](https://github.com/verifiableformats/vbf-pack-food) is a full one to read alongside this
 guide.
 
+## Choose the layer
+
+A pack is an interface pack (parts a person uses), a domain pack (the records and rules of one area of work) or a
+country pack (what one country's law asks). It may depend only on packs of its own layer or below, so pick the lowest
+layer that fits: a kanban board that shows any record is an interface part; the posts it shows belong to a domain. The
+[Packs](../specification/v0/packs) page has the layers, the ids and how a pack is published.
+
 ## The folder
 
 ```

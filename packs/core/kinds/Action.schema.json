@@ -1,13 +1,16 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Action",
-  "description": "What happens when a person acts on a part: go to a screen, go back, or call a block.",
+  "description": "What happens when a person acts on a part: go to a screen, go back, set a value of the screen, save or remove a record, open a link, call a block, or a short sequence of these.",
   "oneOf": [
     {
       "type": "object",
       "required": ["go"],
       "additionalProperties": false,
-      "properties": { "go": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$" } }
+      "properties": {
+        "go": { "$ref": "#/$defs/id" },
+        "with": { "$ref": "#/$defs/values", "description": "Values of the next screen's state, by name." }
+      }
     },
     {
       "type": "object",
@@ -17,12 +20,63 @@
     },
     {
       "type": "object",
+      "required": ["set", "to"],
+      "additionalProperties": false,
+      "properties": {
+        "set": {
+          "type": "string",
+          "pattern": "^(/[a-z][a-z0-9_]{0,39}){1,8}$",
+          "description": "Where in the screen's state, as a JSON Pointer."
+        },
+        "to": { "description": "The new value, an expression." }
+      }
+    },
+    {
+      "type": "object",
+      "required": ["save", "values"],
+      "additionalProperties": false,
+      "properties": {
+        "save": { "$ref": "#/$defs/entity" },
+        "values": { "$ref": "#/$defs/values", "minProperties": 1, "description": "The fields to write, by name." },
+        "record": { "description": "The id of the record to change; without it, a new record." }
+      }
+    },
+    {
+      "type": "object",
+      "required": ["remove", "record"],
+      "additionalProperties": false,
+      "properties": {
+        "remove": { "$ref": "#/$defs/entity" },
+        "record": { "description": "The id of the record to remove." }
+      }
+    },
+    {
+      "type": "object",
+      "required": ["open"],
+      "additionalProperties": false,
+      "properties": { "open": { "description": "The address to open, an expression." } }
+    },
+    {
+      "type": "object",
       "required": ["call"],
       "additionalProperties": false,
       "properties": {
         "call": { "type": "string", "pattern": "^[a-z]+\\.[a-z][a-z0-9_]{0,39}$" },
-        "with": { "type": "object", "propertyNames": { "pattern": "^[a-z][a-z0-9_]{0,39}$" } }
+        "with": { "$ref": "#/$defs/values" }
+      }
+    },
+    {
+      "type": "object",
+      "required": ["do"],
+      "additionalProperties": false,
+      "properties": {
+        "do": { "type": "array", "minItems": 2, "maxItems": 10, "description": "Actions run in order; the first that fails stops the rest." }
       }
     }
-  ]
+  ],
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$" },
+    "entity": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]{0,39}$" },
+    "values": { "type": "object", "propertyNames": { "pattern": "^[a-z][a-z0-9_]{0,39}$" } }
+  }
 }

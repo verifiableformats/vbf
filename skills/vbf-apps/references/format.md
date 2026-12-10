@@ -12,16 +12,30 @@ writes with the official packs `core`, `app` and `food`.
 | `uses`    | no       | `["app@0.1.0", "food@0.1.0"]`: packs with exact versions.              |
 | `needs`   | no       | Blocks: `auth`, `data`, `orders`, `payments`, `fiscal`.                |
 | `roles`   | no       | `{ "staff": { "login": true, "says": "…" } }`. `anyone` is reserved.   |
-| `data`    | no       | `{ "Item": { "kind": "food:MenuItem", "access": { "read": [...], "write": [...] } } }` |
+| `data`    | no       | `{ "Item": { "kind": "food:MenuItem", "access": { "read": [...], "write": [...] } } }`, or `"fields"` instead of `"kind"` |
 | `records` | no       | `{ "Item": [ { "id": "burger", … } ] }`: records each entity starts with. |
 | `parts`   | yes      | 1 to 1000 parts, each `{ "id", "kind", … }`.                           |
 
 Ids: 1 to 40 of `a`-`z`, `0`-`9` and `-`. Entity names: a capital, then letters and digits.
 
+Use a pack's kind when one fits. Otherwise an entity declares `fields`: `{ "title": { "type": "string", "required": true },
+"status": { "type": "string", "values": ["draft", "done"] }, "due": { "type": "string", "format": "date" } }`. Field
+names are lowercase, never `id`; records have only declared fields, every required one, and only allowed values.
+
 ## Actions and expressions
 
-- Action: `{ "go": "screen-id" }`, `{ "back": true }` or `{ "call": "block.operation", "with": { "name": <expression> } }`.
-- Expression: `{ "expr": "order.total" }`, in CEL. A `food:Cart` gives `order`.
+- Action, one of:
+  - `{ "go": "screen-id", "with": { "name": <expression> } }` (`with` is optional)
+  - `{ "back": true }`
+  - `{ "set": "/name", "to": <expression> }`: a value of the screen's state
+  - `{ "save": "Entity", "values": { "field": <expression> }, "record": <expression> }` (`record` only to change one)
+  - `{ "remove": "Entity", "record": <expression> }`
+  - `{ "open": <expression> }`: a web page, email or phone
+  - `{ "call": "block.operation", "with": { "name": <expression> } }`
+  - `{ "do": [<action>, …] }`: 2 to 10 of the above, in order, never another `do`
+- `save` and `remove` need `"data"` in `needs`.
+- Expression: `{ "expr": "order.total" }`, in CEL. Every expression reads `records` and `user`; a `food:Cart` gives
+  `order`.
 
 ## Blocks and their operations
 
@@ -51,12 +65,24 @@ Ids: 1 to 40 of `a`-`z`, `0`-`9` and `-`. Entity names: a capital, then letters 
 
 ## app
 
-| Kind         | Required                      | Optional                |
-| ------------ | ----------------------------- | ----------------------- |
-| `app:Screen` | `title`, `children`           | `start`, `role`         |
-| `app:Text`   | `text`                        |                         |
-| `app:Button` | `label` (up to 40), `on`      |                         |
-| `app:List`   | `source` (entity), `show` (1 to 4 field names) | `on_select` |
+| Kind            | Required                                       | Optional                                         |
+| --------------- | ---------------------------------------------- | ------------------------------------------------ |
+| `app:Screen`    | `title`, `children`                            | `start`, `role`, `state`                         |
+| `app:Text`      | `text` or `value` (expression)                 | `visible`                                        |
+| `app:Image`     | `src` (expression), `alt`                      | `visible`                                        |
+| `app:Button`    | `label` (up to 40), `on`                       | `enabled`, `visible`                             |
+| `app:List`      | `source` (entity), `show` (1 to 4 field names) | `on_select` (reads `item`), `visible`            |
+| `app:TextField` | `label`, `bind`                                | `input` (`text`, `long`, `number`), `check`, `enabled`, `visible` |
+| `app:Choice`    | `label`, `bind`, and `options` or `source` + `show` | `multiple`, `check`, `enabled`, `visible`   |
+| `app:DateField` | `label`, `bind`                                | `time`, `check`, `enabled`, `visible`            |
+| `app:CheckBox`  | `label`, `bind`                                | `enabled`, `visible`                             |
+| `app:Row`, `app:Column`, `app:Card` | `children`                 | `visible`                                        |
+| `app:Tabs`      | `tabs`: 2 to 8 of `{ "title", "child" }`       | `visible`                                        |
+
+- `state`: `{ "name": { "type": "string", "start": "" } }`, types from JSON Schema. Expressions read it as `state.name`.
+- `bind` and `set` are JSON Pointers into the state of the part's screen: `"/name"`. Declare the name first.
+- `check`: `[{ "must": { "expr": "size(state.name) > 0" }, "says": "Write a name." }]`.
+- A part sits in exactly one screen or container; containers never hold screens.
 
 ## food
 

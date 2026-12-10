@@ -38,15 +38,24 @@ The core pack defines two kinds that other kinds use inside them:
 
 ## The app pack
 
-| Kind         | Fields                                                                                           |
-| ------------ | ------------------------------------------------------------------------------------------------ |
-| `app:Screen` | `title`, `children` (the parts it shows, in order), `start` (opens first), `role` (only this role opens it). |
-| `app:Text`   | `text`.                                                                                          |
-| `app:Button` | `label`, `on` (an action).                                                                       |
-| `app:List`   | `source` (an entity), `show` (1 to 4 fields of each row), `on_select` (an action).                |
+The `app` pack is the interface every app is made of. Its fields are in
+[its repository](https://github.com/verifiableformats/vbf-pack-app#readme).
 
-Exactly one screen opens first, and it never asks for a login. Every other part sits on exactly one screen, and a screen
-never sits inside another one: a person goes from screen to screen by actions.
+| Kinds                                          | What they are                                          |
+| ---------------------------------------------- | ------------------------------------------------------ |
+| `app:Screen`                                   | A screen: its `title`, its `children` in order, the screen that opens first (`start`), the role it is for (`role`) and its `state`. |
+| `app:Text`, `app:Image`                        | Words, fixed or worked out from an expression, and pictures. |
+| `app:Button`, `app:List`                       | An action (`on`), and the records of an entity, one row each (`on_select`). |
+| `app:TextField`, `app:Choice`, `app:DateField`, `app:CheckBox` | Fields, each bound (`bind`) to a value of the screen's state, with `check`. |
+| `app:Row`, `app:Column`, `app:Card`, `app:Tabs` | Containers that hold other parts.                     |
+
+Exactly one screen opens first, and it never asks for a login. Every other part sits in exactly one screen or container
+and reaches a screen, and a screen never sits inside anything: a person goes from screen to screen by actions.
+
+A screen's `state` names the values it keeps while it is open, each with a JSON Schema type and an optional `start`.
+Fields bind to them with a JSON Pointer, actions [set](./actions#set) them, a screen opens with some of them given by
+[go](./actions#go), and expressions read them as `state`. Every part but a screen may be shown on a condition,
+`visible`, and buttons and fields pressed or edited on one, `enabled`.
 
 ## The food pack
 

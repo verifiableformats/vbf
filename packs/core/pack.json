@@ -7,12 +7,21 @@
   "uses": { "at": "/uses" },
   "locate": [
     { "at": "/parts/*", "kind": "self.kind" },
-    { "at": "/records/*/*", "kind": "has(root.data) && path[0] in root.data ? root.data[path[0]].kind : ''" },
-    { "in": "core:Action", "at": "/with/*", "kind": "'core:Expression'" }
+    {
+      "at": "/records/*/*",
+      "kind": "has(root.data) && path[0] in root.data && has(root.data[path[0]].kind) ? root.data[path[0]].kind : ''"
+    },
+    { "in": "core:Action", "at": "/do/*", "kind": "'core:Action'" },
+    { "in": "core:Action", "at": "/with/*", "kind": "'core:Expression'" },
+    { "in": "core:Action", "at": "/values/*", "kind": "'core:Expression'" },
+    { "in": "core:Action", "at": "/to", "kind": "'core:Expression'" },
+    { "in": "core:Action", "at": "/record", "kind": "'core:Expression'" },
+    { "in": "core:Action", "at": "/open", "kind": "'core:Expression'" }
   ],
   "values": [
     { "name": "part_ids", "is": "root.parts.map(p, p.id)" },
     { "name": "role_names", "is": "has(root.roles) ? root.roles.map(r, r) : []" },
+    { "name": "own_fields", "is": "has(root.data) ? root.data.filter(e, has(root.data[e].fields)) : []" },
     { "name": "used_packs", "is": "(has(root.uses) ? root.uses.map(u, u.split('@')[0]) : []) + ['core']" },
     {
       "name": "operations",

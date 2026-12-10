@@ -39,6 +39,7 @@ export default {
           { text: "Expressions", link: "specification/v0/expressions" },
           { text: "Edits", link: "specification/v0/edits" },
           { text: "Rendering", link: "specification/v0/rendering" },
+          { text: "Packs", link: "specification/v0/packs" },
           { text: "Country packs", link: "specification/v0/country-packs" },
           { text: "Problems", link: "specification/v0/problems" },
           { text: "Versions", link: "specification/v0/versions" },
