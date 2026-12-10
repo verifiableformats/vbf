@@ -72,6 +72,24 @@
     "origin": "VBF 0: a field with values takes only those."
   },
   {
+    "id": "core.link.entity",
+    "strength": "craft",
+    "target": "/data/*",
+    "phase": "references",
+    "check": "!has(self.links) || self.links.all(f, self.links[f] in root.data)",
+    "says": "A field links to an entity the file does not declare.",
+    "origin": "VBF 0: a link names an entity of the file, so its records can be found."
+  },
+  {
+    "id": "core.link.record",
+    "strength": "craft",
+    "target": "/records/*/*",
+    "phase": "references",
+    "check": "!(has(root.data) && path[0] in root.data && has(root.data[path[0]].links)) || root.data[path[0]].links.all(f, !(f in self) || !(root.data[path[0]].links[f] in root.data) || (has(root.records) && root.data[path[0]].links[f] in root.records && root.records[root.data[path[0]].links[f]].exists(r, r.id == self[f])))",
+    "says": "The record links to a record that is not in the file.",
+    "origin": "VBF 0: a record in the file links only to a record in the file."
+  },
+  {
     "id": "core.action.go",
     "strength": "craft",
     "target": "core:Action",
