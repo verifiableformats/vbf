@@ -42,9 +42,10 @@ not declare.
 ## Save and remove
 
 `save` names an entity of the file and writes the fields in `values`. With `record`, the id of a record, it changes that
-record; without it, it adds a new one. `remove` names an entity and the `record` to remove. Both go through the `data`
-block, so the file MUST list `data` in `needs`. The data block refuses what the person's role may not write, and a
-record that does not match its kind.
+record; without it, it adds a new one. A value that is `null` or an empty text leaves its field out: a new record does
+not get it, and a record being changed loses it, so a form can save a field the person left empty. `remove` names an
+entity and the `record` to remove. Both go through the `data` block, so the file MUST list `data` in `needs`. The data
+block refuses what the person's role may not write, and a record that does not match its kind.
 
 ```json
 { "save": "Post", "record": { "expr": "state.post" }, "values": { "status": { "expr": "'published'" } } }
