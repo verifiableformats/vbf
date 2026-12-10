@@ -16,9 +16,17 @@ expression MUST parse as CEL; a checker refuses one that does not, with `core.ex
 
 ## What an expression reads
 
-An expression reads only the names the part around it gives. A `food:Cart` gives `order`, the order of the person's
-table, so its `pay` action may charge `order.total`. An expression has no clock, no network and no access to other
-data than these names, so the same file and the same data always give the same value.
+An expression reads only these names, and the names the part around it gives:
+
+| Name      | What it is                                                                                  |
+| --------- | ------------------------------------------------------------------------------------------- |
+| `records` | Each entity's records the person may read, by entity: `size(records.Post)`.                |
+| `user`    | The person, `null` when they have not signed in: `user.id` and `user.role`.                 |
+
+A pack adds names for its parts. The `app` pack gives `state`, the state of the screen, and `item`, the record a list
+shows; a `food:Cart` gives `order`, the order of the person's table, so its `pay` action may charge `order.total`. An
+expression has no clock, no network and no access to other data than these names, so the same file and the same data
+always give the same value.
 
 ## Why CEL
 

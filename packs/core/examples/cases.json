@@ -137,6 +137,77 @@
       "valid": false,
       "problems": ["core.action.operation"],
       "note": "An action that calls an operation its block does not have."
+    },
+    {
+      "file": "pass/actions.vbf.json",
+      "valid": true,
+      "note": "A sequence that saves a record, sets a value and goes to a screen; removing a record; opening a link."
+    },
+    {
+      "file": "fail/action-save-entity-unknown.vbf.json",
+      "valid": false,
+      "problems": ["core.action.entity"],
+      "note": "Saving a record of an entity the file does not declare."
+    },
+    {
+      "file": "fail/action-remove-entity-unknown.vbf.json",
+      "valid": false,
+      "problems": ["core.action.entity"],
+      "note": "Removing a record of an entity the file does not declare."
+    },
+    {
+      "file": "fail/action-data-not-needed.vbf.json",
+      "valid": false,
+      "problems": ["core.action.data"],
+      "note": "Saving and removing records without the data block in needs."
+    },
+    {
+      "file": "fail/action-do-nested.vbf.json",
+      "valid": false,
+      "problems": ["core.action.do-flat"],
+      "note": "A sequence inside a sequence."
+    },
+    {
+      "file": "fail/action-do-one.vbf.json",
+      "valid": false,
+      "problems": ["core.shape"],
+      "note": "A sequence of one action."
+    },
+    {
+      "file": "fail/action-set-pointer.vbf.json",
+      "valid": false,
+      "problems": ["core.shape"],
+      "note": "A value set at a name that is not a JSON Pointer."
+    },
+    {
+      "file": "fail/action-open-text.vbf.json",
+      "valid": false,
+      "problems": ["core.shape"],
+      "note": "A link written as plain text instead of an expression."
+    },
+    {
+      "file": "fail/action-value-syntax.vbf.json",
+      "valid": false,
+      "problems": ["core.expression.syntax"],
+      "note": "A saved value whose expression does not parse."
+    },
+    {
+      "file": "fail/action-record-syntax.vbf.json",
+      "valid": false,
+      "problems": ["core.expression.syntax"],
+      "note": "A record id whose expression does not parse."
+    },
+    {
+      "file": "fail/action-to-syntax.vbf.json",
+      "valid": false,
+      "problems": ["core.expression.syntax"],
+      "note": "A value set from an expression that does not parse."
+    },
+    {
+      "file": "fail/action-remove-no-record.vbf.json",
+      "valid": false,
+      "problems": ["core.shape"],
+      "note": "Removing without saying which record."
     }
   ]
 }

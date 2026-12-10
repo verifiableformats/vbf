@@ -26,6 +26,9 @@ pack that cannot be found (`verifier.pack`) or a kind no pack declares (`verifie
 | `core.action.go` | The action goes to a part that does not exist. |
 | `core.action.need` | The action calls a block the file does not list in needs. |
 | `core.action.operation` | The action calls an operation its block does not have. |
+| `core.action.entity` | The action saves or removes a record of an entity the file does not declare. |
+| `core.action.data` | The action saves or removes a record, and the file does not list the data block in needs. |
+| `core.action.do-flat` | A sequence holds another sequence. |
 | `core.expression.syntax` | The expression is not valid CEL. |
 
 ## Other packs

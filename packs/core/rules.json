@@ -72,6 +72,33 @@
     "origin": "VBF 0: a call names an operation of the block's OpenAPI contract in blocks/."
   },
   {
+    "id": "core.action.entity",
+    "strength": "craft",
+    "target": "core:Action",
+    "phase": "references",
+    "check": "!(has(self.save) || has(self.remove)) || (has(root.data) && (has(self.save) ? self.save : self.remove) in root.data)",
+    "says": "The action saves or removes a record of an entity the file does not declare.",
+    "origin": "VBF 0: records live in the file's entities."
+  },
+  {
+    "id": "core.action.data",
+    "strength": "craft",
+    "target": "core:Action",
+    "phase": "references",
+    "check": "!(has(self.save) || has(self.remove)) || (has(root.needs) && 'data' in root.needs)",
+    "says": "The action saves or removes a record, and the file does not list the data block in needs.",
+    "origin": "VBF 0: saving and removing records goes through the data block, which the runtime provides before the file runs."
+  },
+  {
+    "id": "core.action.do-flat",
+    "strength": "craft",
+    "target": "core:Action",
+    "phase": "references",
+    "check": "!has(self.do) || self.do.all(a, !has(a.do))",
+    "says": "A sequence holds another sequence.",
+    "origin": "VBF 0: a sequence is one short list, so a person can read what a tap does."
+  },
+  {
     "id": "core.expression.syntax",
     "strength": "craft",
     "target": "core:Expression",

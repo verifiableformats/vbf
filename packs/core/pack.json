@@ -8,7 +8,12 @@
   "locate": [
     { "at": "/parts/*", "kind": "self.kind" },
     { "at": "/records/*/*", "kind": "has(root.data) && path[0] in root.data ? root.data[path[0]].kind : ''" },
-    { "in": "core:Action", "at": "/with/*", "kind": "'core:Expression'" }
+    { "in": "core:Action", "at": "/do/*", "kind": "'core:Action'" },
+    { "in": "core:Action", "at": "/with/*", "kind": "'core:Expression'" },
+    { "in": "core:Action", "at": "/values/*", "kind": "'core:Expression'" },
+    { "in": "core:Action", "at": "/to", "kind": "'core:Expression'" },
+    { "in": "core:Action", "at": "/record", "kind": "'core:Expression'" },
+    { "in": "core:Action", "at": "/open", "kind": "'core:Expression'" }
   ],
   "values": [
     { "name": "part_ids", "is": "root.parts.map(p, p.id)" },

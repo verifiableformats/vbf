@@ -20,8 +20,18 @@ Ids: 1 to 40 of `a`-`z`, `0`-`9` and `-`. Entity names: a capital, then letters 
 
 ## Actions and expressions
 
-- Action: `{ "go": "screen-id" }`, `{ "back": true }` or `{ "call": "block.operation", "with": { "name": <expression> } }`.
-- Expression: `{ "expr": "order.total" }`, in CEL. A `food:Cart` gives `order`.
+- Action, one of:
+  - `{ "go": "screen-id", "with": { "name": <expression> } }` (`with` is optional)
+  - `{ "back": true }`
+  - `{ "set": "/name", "to": <expression> }`: a value of the screen's state
+  - `{ "save": "Entity", "values": { "field": <expression> }, "record": <expression> }` (`record` only to change one)
+  - `{ "remove": "Entity", "record": <expression> }`
+  - `{ "open": <expression> }`: a web page, email or phone
+  - `{ "call": "block.operation", "with": { "name": <expression> } }`
+  - `{ "do": [<action>, …] }`: 2 to 10 of the above, in order, never another `do`
+- `save` and `remove` need `"data"` in `needs`.
+- Expression: `{ "expr": "order.total" }`, in CEL. Every expression reads `records` and `user`; a `food:Cart` gives
+  `order`.
 
 ## Blocks and their operations
 
