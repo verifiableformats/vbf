@@ -72,6 +72,10 @@ have one, in light and in dark.
   { "style": { "display": "grid", "gridTemplateColumns": "repeat(auto-fill, minmax(220px, 1fr))", "gap": 16 } }
   ```
 
+- **Icons where people look for them.** A header holds the search box and icon buttons for the cart, saved items and
+  the account; a cart button shows its count, `"value": { "expr": "'Cart (' + string(n) + ')'" }` with
+  `"icon": "shoppingCart"`; a button that saves is its heart alone (`"label_hidden": true`). Prices are whole cents
+  shown with `money(item.price)`, never typed as words.
 - **A measure for text and a width for the page.** Paragraphs at most about 70 characters wide; on a wide screen the
   content sits in a column of about 1100 pixels, centered.
 - **Every state shown.** An `empty` sentence for a list with nothing, a `check` sentence for a wrong field, the chosen

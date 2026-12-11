@@ -71,7 +71,7 @@ names are lowercase, never `id`; records have only declared fields, every requir
 | `app:Screen`    | `title`, `children`                            | `start`, `role`, `state`, `hide_title`           |
 | `app:Text`      | `text` or `value` (expression)                 | `visible`                                        |
 | `app:Image`     | `src` (expression), `alt`                      | `visible`                                        |
-| `app:Button`    | `label` (up to 40), `on`                       | `variant` (`primary`, `secondary`, `plain`), `enabled`, `visible` |
+| `app:Button`    | `label` (up to 40) or `value` (expression), `on` | `icon`, `label_hidden` (needs `icon`), `variant` (`primary`, `secondary`, `plain`), `enabled`, `visible` |
 | `app:List`      | `source` (entity), and `show` (1 to 4 field names) or `template` (a part) | `filter`, `sort`, `limit`, `empty`, `on_select` (reads `item`), `visible` |
 | `app:TextField` | `label`, `bind`                                | `input` (`text`, `long`, `number`), `placeholder`, `label_hidden`, `check`, `enabled`, `visible` |
 | `app:Choice`    | `label`, `bind`, and `options` or `source` + `show` | `multiple`, `check`, `enabled`, `visible`   |
@@ -79,7 +79,7 @@ names are lowercase, never `id`; records have only declared fields, every requir
 | `app:CheckBox`  | `label`, `bind`                                | `enabled`, `visible`                             |
 | `app:Row`, `app:Column`, `app:Card` | `children`                 | `visible`                                        |
 | `app:Tabs`      | `tabs`: 2 to 8 of `{ "title", "child" }`       | `visible`                                        |
-| `app:Icon`      | `name` (a Material icon, in camelCase)         | `label`, `visible`                               |
+| `app:Icon`      | `name` (an icon of the set, in camelCase, or `{ "path" }`) | `label`, `visible`                   |
 | `app:Divider`   |                                                | `axis` (`horizontal`, `vertical`), `visible`     |
 | `app:Slider`    | `label`, `bind`, `max`                         | `min`, `steps`, `enabled`, `visible`             |
 | `app:Modal`     | `label` (of the button that opens it), `children` | `visible`                                     |
@@ -99,6 +99,13 @@ names are lowercase, never `id`; records have only declared fields, every requir
 - An entry of a style list may hold only while an expression is true: `{ "when": { "expr": "state.picked == item.id" },
   "style": { "outline": "2px solid currentColor" } }`; its `style` is a name or declarations.
 - Expressions add up a list with `sum(list)`: `sum(records.Line.map(l, l.total))`.
+- Keep prices as whole cents and show them with `money(cents)`, which writes them as the person's place does:
+  `{ "value": { "expr": "money(item.price)" } }` shows `R$ 89,90` in Brazil and `$89.90` in the US.
+- A button's words may be computed, such as a cart's count:
+  `{ "value": { "expr": "'Cart (' + string(size(records.Line)) + ')'" }, "icon": "shoppingCart" }`. With
+  `"label_hidden": true` it shows the icon alone and its words are read aloud, as for a heart that saves.
+- An icon the set lacks is SVG path data in a box of 24 by 24: `{ "path": "M6 7h12l-1 13H7L6 7z" }`, commands and
+  numbers only, drawn in the color of the words around it.
 - Every part but the design takes `style`: a name from the design's `styles`, CSS declarations in camelCase, or a list
   of both. A number is pixels. Inside a style, `:hover`, `:active`, `:focus-visible`, `:disabled` and `:checked`
   hold declarations for a state, and `@media (…)` for the screen's width or height, `prefers-color-scheme`,
