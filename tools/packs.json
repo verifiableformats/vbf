@@ -3,7 +3,7 @@
     {
       "id": "app",
       "repository": "https://github.com/verifiableformats/vbf-pack-app",
-      "commit": "d2ae64738a1b09aed43e694898663de6fa0ad9a6"
+      "commit": "09eeebca839dfe2f1f644f9c7979c46d10db35e0"
     },
     {
       "id": "workspace",
