@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Action",
-  "description": "What happens when a person acts on a part: go to a screen, go back, set a value of the screen, save or remove a record, open a link, call a block, or a short sequence of these.",
+  "description": "What happens when a person acts on a part: go to a screen, go back, set a value of the screen, save or remove a record or every record that matches, open a link, call a block, or a short sequence of these.",
   "oneOf": [
     {
       "type": "object",
@@ -43,11 +43,15 @@
     },
     {
       "type": "object",
-      "required": ["remove", "record"],
+      "required": ["remove"],
+      "oneOf": [{ "required": ["record"] }, { "required": ["where"] }],
       "additionalProperties": false,
       "properties": {
         "remove": { "$ref": "#/$defs/entity" },
-        "record": { "description": "The id of the record to remove." }
+        "record": { "description": "The id of the record to remove." },
+        "where": {
+          "description": "Instead of record: every record of the entity for which this expression is true, reading each as item."
+        }
       }
     },
     {

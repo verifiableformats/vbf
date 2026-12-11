@@ -17,6 +17,7 @@
     { "in": "core:Action", "at": "/values/*", "kind": "'core:Expression'" },
     { "in": "core:Action", "at": "/to", "kind": "'core:Expression'" },
     { "in": "core:Action", "at": "/record", "kind": "'core:Expression'" },
+    { "in": "core:Action", "at": "/where", "kind": "'core:Expression'" },
     { "in": "core:Action", "at": "/open", "kind": "'core:Expression'" }
   ],
   "values": [

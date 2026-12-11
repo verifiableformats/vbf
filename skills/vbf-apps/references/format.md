@@ -30,6 +30,7 @@ names are lowercase, never `id`; records have only declared fields, every requir
   - `{ "set": "/name", "to": <expression> }`: a value of the screen's state
   - `{ "save": "Entity", "values": { "field": <expression> }, "record": <expression> }` (`record` only to change one)
   - `{ "remove": "Entity", "record": <expression> }`
+  - `{ "remove": "Entity", "where": <expression> }`: every record for which it is true, each read as `item`
   - `{ "open": <expression> }`: a web page, email or phone
   - `{ "call": "block.operation", "with": { "name": <expression> } }`
   - `{ "do": [<action>, …] }`: 2 to 10 of the above, in order, never another `do`
