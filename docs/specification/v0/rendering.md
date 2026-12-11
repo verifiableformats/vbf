@@ -20,6 +20,9 @@ Each `app:Screen` becomes one A2UI surface on the basic catalog. Its parts becom
 | `app:Text`     | `Text`.                                                                               |
 | `app:Button`   | `Button` with a `Text` label. Pressing it sends an event the runtime turns into the action. |
 | `app:List`     | `List` over the entity's records, each row a `Card` with the fields of `show`.        |
+| `app:Icon`, `app:Divider`, `app:Slider` | `Icon`, `Divider` and `Slider`.                              |
+| `app:Video`, `app:Audio` | `Video` and `AudioPlayer`.                                                  |
+| `app:Modal`    | `Modal`, its trigger a `Button` with the modal's `label` and its content a `Column` of its children. |
 | `food:Menu`    | One heading and one `List` per section; each item a `Card` with its name, description, allergens and price. Choosing an item opens a surface with one `ChoicePicker` per option. |
 | `food:Cart`    | The lines of the table's order, its total and a `Button` for `pay`.                   |
 | `food:Kitchen` | A `List` of open orders, oldest first, each with a `Button` that moves it to its next status. |
@@ -51,6 +54,23 @@ The events of the official kinds are:
 
 The runtime checks every event against the file before acting on it: an event that names no part, or a choice the item
 does not have, is refused.
+
+## Style
+
+A file says how it looks in CSS ([the app pack](./parts#the-app-pack)), and that look reaches the screen through the
+extensions A2UI 1.0 leaves to renderers, so a renderer that does not know them still draws every part:
+
+- The surface's `metadata.extensions.vbf_design` holds the design: its `variables`, the style of the `app`, its named
+  `styles`, its `keyframes` and its `fonts`. The style of each kind of part is in `styles` too, named by the kind,
+  such as `app:Button`, a name no style of the file can have.
+- A component's `@metadata.extensions.vbf_style` is the list of styles it uses, in order: the style of its kind when the
+  design has one, then the part's own `style`, its names and declarations as the file writes them.
+
+The style goes on the component that draws the part, and a part drawn with several components passes it on to the rest
+as CSS does, by inheritance. The button that opens an `app:Modal` takes the style of `app:Button`. The `app` style goes on the surface. Declarations later in the list win, a state applies
+while it holds, and a media condition while the screen meets it. A number is in pixels where the property takes a
+length, as in React. A renderer MAY leave out a property it cannot draw, and says which in what it declares it draws;
+it never reads a value as an address.
 
 ## What a renderer keeps
 

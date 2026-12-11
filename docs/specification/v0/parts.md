@@ -47,15 +47,24 @@ The `app` pack is the interface every app is made of. Its fields are in
 | `app:Text`, `app:Image`                        | Words, fixed or worked out from an expression, and pictures. |
 | `app:Button`, `app:List`                       | An action (`on`), and the records of an entity, one row each (`on_select`). |
 | `app:TextField`, `app:Choice`, `app:DateField`, `app:CheckBox` | Fields, each bound (`bind`) to a value of the screen's state, with `check`. |
-| `app:Row`, `app:Column`, `app:Card`, `app:Tabs` | Containers that hold other parts.                     |
+| `app:Icon`, `app:Divider`, `app:Video`, `app:Audio` | An icon of the shared set, a line, and media to play. |
+| `app:Slider`                                   | A field that picks a number between two ends (`min`, `max`, `steps`). |
+| `app:Row`, `app:Column`, `app:Card`, `app:Tabs`, `app:Modal` | Containers that hold other parts, or show them above the screen. |
+| `app:Design`                                   | How the whole app looks, in CSS: `variables`, the style of the `app`, of each kind of part (`kinds`), named `styles`, `keyframes` and `fonts`. |
 
-Exactly one screen opens first, and it never asks for a login. Every other part sits in exactly one screen or container
+Exactly one screen opens first, and it never asks for a login. Every other part but the design sits in exactly one screen or container
 and reaches a screen, and a screen never sits inside anything: a person goes from screen to screen by actions.
 
 A screen's `state` names the values it keeps while it is open, each with a JSON Schema type and an optional `start`.
 Fields bind to them with a JSON Pointer, actions [set](./actions#set) them, a screen opens with some of them given by
 [go](./actions#go), and expressions read them as `state`. Every part but a screen may be shown on a condition,
 `visible`, and buttons and fields pressed or edited on one, `enabled`.
+
+Every part may have a `style`, in CSS: the CSS property names in camelCase, as React and React Native write them, with
+CSS values. A style also sets custom properties (`--name`), and holds declarations for a state (`:hover`, `:active`,
+`:focus-visible`, `:disabled`, `:checked`) or a media condition (`@media`). It may name a style of the design instead,
+or list names and declarations, applied in order. There are no selectors: each part says which styles it uses. A value
+never loads an address, so a design's only calls are its fonts. A file has at most one design.
 
 ## The food pack
 
