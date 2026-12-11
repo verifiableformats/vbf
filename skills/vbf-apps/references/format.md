@@ -78,11 +78,24 @@ names are lowercase, never `id`; records have only declared fields, every requir
 | `app:CheckBox`  | `label`, `bind`                                | `enabled`, `visible`                             |
 | `app:Row`, `app:Column`, `app:Card` | `children`                 | `visible`                                        |
 | `app:Tabs`      | `tabs`: 2 to 8 of `{ "title", "child" }`       | `visible`                                        |
+| `app:Icon`      | `name` (a Material icon, in camelCase)         | `label`, `visible`                               |
+| `app:Divider`   |                                                | `axis` (`horizontal`, `vertical`), `visible`     |
+| `app:Slider`    | `label`, `bind`, `max`                         | `min`, `steps`, `enabled`, `visible`             |
+| `app:Modal`     | `label` (of the button that opens it), `children` | `visible`                                     |
+| `app:Video`     | `src` (expression)                             | `poster` (expression), `visible`                 |
+| `app:Audio`     | `src` (expression), `description`              | `visible`                                        |
+| `app:Design`    |                                                | `fonts`, `variables`, `app`, `kinds`, `styles`, `keyframes` |
 
 - `state`: `{ "name": { "type": "string", "start": "" } }`, types from JSON Schema. Expressions read it as `state.name`.
 - `bind` and `set` are JSON Pointers into the state of the part's screen: `"/name"`. Declare the name first.
 - `check`: `[{ "must": { "expr": "size(state.name) > 0" }, "says": "Write a name." }]`.
-- A part sits in exactly one screen or container; containers never hold screens.
+- A part sits in exactly one screen or container; containers never hold screens. The design sits in none.
+- Every part but the design takes `style`: a name from the design's `styles`, CSS declarations in camelCase, or a list
+  of both. A number is pixels. Inside a style, `:hover`, `:active`, `:focus-visible`, `:disabled` and `:checked`
+  hold declarations for a state, and `@media (…)` for the screen's width or height, `prefers-color-scheme`,
+  `prefers-reduced-motion: reduce`, `orientation` and `hover`. `--name` sets a variable, read as `var(--name)`.
+- `fonts`: up to 8 of `{ "family", "src" }`, plus `weight` and `style`; `src` is an https font file or a Google Fonts
+  `css2` address. `keyframes`: `{ "name": { "from": {…}, "50%": {…}, "to": {…} } }`, used by `animation`.
 
 ## food
 
