@@ -16,10 +16,11 @@ Each `app:Screen` becomes one A2UI surface on the basic catalog. Its parts becom
 
 | Kind           | A2UI components                                                                       |
 | -------------- | ------------------------------------------------------------------------------------- |
-| `app:Screen`   | A surface, its title as a heading, and a `Column` of its children.                   |
-| `app:Text`     | `Text`.                                                                               |
-| `app:Button`   | `Button` with a `Text` label. Pressing it sends an event the runtime turns into the action. |
-| `app:List`     | `List` over the entity's records, each row a `Card` with the fields of `show`.        |
+| `app:Screen`   | A surface, its title as a heading unless `hide_title`, and a `Column` of its children. |
+| `app:Text`     | `Text`, its words escaped so that they show as written.                              |
+| `app:Button`   | `Button` with a `Text` label, A2UI's `primary` variant for a `primary` button and `borderless` for a `plain` one. Pressing it sends an event the runtime turns into the action. |
+| `app:List`     | `List` over the records the runtime keeps (`filter`, `sort`, `limit`), each row a `Card` with the fields of `show`, or the `template` part drawn for the record. With `empty`, a `Column` holds the list and a `Text` of those words, shown while no record is left. |
+| `app:TextField` | `TextField` with its `placeholder`; a `label_hidden` field keeps its label for assistive technology only. |
 | `app:Icon`, `app:Divider`, `app:Slider` | `Icon`, `Divider` and `Slider`.                              |
 | `app:Video`, `app:Audio` | `Video` and `AudioPlayer`.                                                  |
 | `app:Modal`    | `Modal`, its trigger a `Button` with the modal's `label` and its content a `Column` of its children. |
@@ -28,6 +29,17 @@ Each `app:Screen` becomes one A2UI surface on the basic catalog. Its parts becom
 | `food:Kitchen` | A `List` of open orders, oldest first, each with a `Button` that moves it to its next status. |
 
 The basic catalog has no heading variant of `Text`; a renderer writes headings in its markdown.
+
+A part shown on a condition (`visible`) sits in a `Column` that holds only it, marked with the extension
+`vbf_visible`; a renderer lays that column out as if it were not there, so a hidden part leaves no gap.
+
+### Records drawn with a template
+
+A list with a `template` draws that part, and the parts inside it, once for each record. The components are made once,
+from the first record, and repeated by the `List` over the rows at `/parts/<list id>/rows`, each row holding the
+record's `id` and what its parts show under `parts`. The paths of those components are relative to the row, as A2UI
+reads paths inside a template, and every event from inside a row carries the row's `record`, so the runtime acts on
+the record of the row that was pressed.
 
 ## Ids and events
 
@@ -44,7 +56,7 @@ The events of the official kinds are:
 
 | Kind           | Event             | Context                                                  |
 | -------------- | ----------------- | -------------------------------------------------------- |
-| `app:Button`   | `<id>`            | None. The runtime runs the button's `on`.                |
+| `app:Button`   | `<id>`            | None, or `record` for a button inside a list's `template`: the record of its row. The runtime runs the button's `on`. |
 | `app:List`     | `<id>`            | `record`: the id of the chosen record, for `on_select`.  |
 | `food:Menu`    | `<id>`            | `item`: the chosen item, to open its surface.            |
 | `food:Menu`    | `<id>.add`        | `item` and `choices`, one list of choice ids per option. |
@@ -67,10 +79,37 @@ extensions A2UI 1.0 leaves to renderers, so a renderer that does not know them s
   design has one, then the part's own `style`, its names and declarations as the file writes them.
 
 The style goes on the component that draws the part, and a part drawn with several components passes it on to the rest
-as CSS does, by inheritance. The button that opens an `app:Modal` takes the style of `app:Button`. The `app` style goes on the surface. Declarations later in the list win, a state applies
-while it holds, and a media condition while the screen meets it. A number is in pixels where the property takes a
-length, as in React. A renderer MAY leave out a property it cannot draw, and says which in what it declares it draws;
-it never reads a value as an address.
+as CSS does, by inheritance. The button that opens an `app:Modal` takes the style of `app:Button`. The `app` style goes
+on the surface. Declarations later in the list win, a state applies while it holds, and a media condition while the
+screen meets it. A style that holds only `when` an expression is true keeps its `style`, and its `when` becomes a
+binding to `/parts/<id>/when/<n>`, a value the runtime keeps true or false; a renderer applies the style while it is
+true. A number is in pixels where the property takes a length, as in React. A renderer MAY leave out a property it
+cannot draw, and says which in what it declares it draws; it never reads a value as an address.
+
+## The default look
+
+A file without a design still looks finished: a renderer draws it with a calm default look, so a person who asks for an
+app and says nothing of its look still gets one that reads as a product. The look is made of a few tokens, and a design
+changes any of them by setting a variable of the same name, such as `--vbf-accent`, which retunes every part at once.
+
+| Token           | What it sets                                      | Light     | Dark      |
+| --------------- | ------------------------------------------------- | --------- | --------- |
+| `--vbf-ground`  | The screen behind everything.                     | `#f7f7f4` | `#111214` |
+| `--vbf-surface` | Cards, fields and other raised parts.             | `#ffffff` | `#1b1c1f` |
+| `--vbf-ink`     | Words.                                            | `#1d1d1f` | `#f2f2f3` |
+| `--vbf-muted`   | Secondary words: labels, captions, empty lists.   | `#6b6b70` | `#a3a3aa` |
+| `--vbf-line`    | Borders and dividers.                             | `#e6e5df` | `#2f3034` |
+| `--vbf-accent`  | Primary buttons, chosen values and focus rings.   | `#2f54eb` | `#8ea3ff` |
+| `--vbf-on-accent` | Words on the accent.                            | `#ffffff` | `#0d1124` |
+| `--vbf-radius`  | The corners of cards; buttons and fields take 70% of it. | `14px` |        |
+| `--vbf-space`   | The unit of every gap and padding.                | `16px`    |           |
+| `--vbf-font`    | The font: the system's own sans-serif.            |           |           |
+| `--vbf-title-font` | The font of screen titles; `--vbf-font` when not set. |    |           |
+| `--vbf-shadow`  | The shadow under a card.                          | soft, two layers |    |
+
+A value left blank in the dark column is the same as in the light one. A renderer follows the person's light or dark
+setting, gives every pressable part a visible focus ring, and draws targets of at least 44 by 44 points. A renderer that
+is not on the web keeps the same tokens with its platform's nearest values.
 
 ## What a renderer keeps
 
