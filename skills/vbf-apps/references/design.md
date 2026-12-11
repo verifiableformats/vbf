@@ -20,6 +20,7 @@ makes the app theirs, through the tokens the renderer reads:
 | `--vbf-radius`    | Corners of cards; buttons and fields take 70%.   |
 | `--vbf-space`     | The unit of every gap and padding (16).          |
 | `--vbf-font`      | The font.                                        |
+| `--vbf-title-font` | The font of screen titles, when it differs.    |
 | `--vbf-shadow`    | The shadow under a card.                         |
 
 ```json
@@ -35,6 +36,22 @@ makes the app theirs, through the tokens the renderer reads:
 
 Setting tokens keeps every part in tune; styling each part by hand is where amateur looks come from. Reach for `kinds`,
 named `styles` and a part's own `style` only for what the tokens cannot say.
+
+## Starting designs
+
+When the person names a kind of business or a mood, start from one of these designs in
+[../assets/designs/](../assets/designs/), each a whole `app:Design` part with light and dark values, checked for
+contrast, targets and type sizes. Copy it into the file, then set `--vbf-accent` to the person's brand color, if they
+have one, in light and in dark.
+
+| Design      | For                                               | Feel                                            |
+| ----------- | ------------------------------------------------- | ----------------------------------------------- |
+| (none)      | Anything, when nothing is said about the look     | Calm and neutral, one blue accent, system font. |
+| `warm`      | Home and decor shops, crafts, cafés, bakeries     | Cream and terracotta, a serif for titles.       |
+| `fresh`     | Restaurants, groceries, health, gardens           | Light green ground, a deep green accent.        |
+| `bold`      | Sport, tech, events, launches                     | White and near black, a red accent, sharp.      |
+| `editorial` | Services, consulting, law, portfolios, writing    | Paper and navy, a serif for titles, no shadows. |
+| `playful`   | Children, classes, parties, games                 | Soft violet, round type, very round corners.    |
 
 ## What makes it look professional
 

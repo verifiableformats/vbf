@@ -1,0 +1,36 @@
+{
+  "id": "look",
+  "kind": "app:Design",
+  "fonts": [
+    {
+      "family": "DM Sans",
+      "src": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700"
+    },
+    {
+      "family": "Fraunces",
+      "src": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700"
+    }
+  ],
+  "variables": {
+    "--vbf-ground": "#f6f1ea",
+    "--vbf-surface": "#fffdf9",
+    "--vbf-ink": "#2a1f1a",
+    "--vbf-muted": "#6b5d52",
+    "--vbf-line": "#e8dfd4",
+    "--vbf-accent": "#a4471f",
+    "--vbf-on-accent": "#ffffff",
+    "--vbf-font": "'DM Sans', system-ui, sans-serif",
+    "--vbf-title-font": "'Fraunces', Georgia, serif",
+    "--vbf-radius": "12px",
+    "--vbf-space": "16px",
+    "@media (prefers-color-scheme: dark)": {
+      "--vbf-ground": "#1a1512",
+      "--vbf-surface": "#241d19",
+      "--vbf-ink": "#f3ebe4",
+      "--vbf-muted": "#b3a69b",
+      "--vbf-line": "#3a302a",
+      "--vbf-accent": "#f0a27c",
+      "--vbf-on-accent": "#2a1408"
+    }
+  }
+}

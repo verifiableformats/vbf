@@ -1,0 +1,33 @@
+{
+  "id": "look",
+  "kind": "app:Design",
+  "fonts": [
+    {
+      "family": "Inter Tight",
+      "src": "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800"
+    }
+  ],
+  "variables": {
+    "--vbf-ground": "#ffffff",
+    "--vbf-surface": "#f4f4f5",
+    "--vbf-ink": "#09090b",
+    "--vbf-muted": "#52525b",
+    "--vbf-line": "#e4e4e7",
+    "--vbf-accent": "#e11d48",
+    "--vbf-on-accent": "#ffffff",
+    "--vbf-font": "'Inter Tight', system-ui, sans-serif",
+    "--vbf-title-font": "'Inter Tight', system-ui, sans-serif",
+    "--vbf-radius": "8px",
+    "--vbf-space": "16px",
+    "--vbf-shadow": "none",
+    "@media (prefers-color-scheme: dark)": {
+      "--vbf-ground": "#09090b",
+      "--vbf-surface": "#18181b",
+      "--vbf-ink": "#fafafa",
+      "--vbf-muted": "#a1a1aa",
+      "--vbf-line": "#27272a",
+      "--vbf-accent": "#fb7185",
+      "--vbf-on-accent": "#1f0510"
+    }
+  }
+}
