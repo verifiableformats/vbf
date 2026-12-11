@@ -1,6 +1,6 @@
 ---
 name: vbf-apps
-description: Write, check, edit and explain apps in the Verifiable Build Format (VBF), JSON files ending in .vbf.json built from tested parts of packs such as app and food, with the look the person wants in CSS. Use when someone asks for an app, a digital menu with table orders, a .vbf.json file, a change to how an app looks, or to fix or explain such a file.
+description: Write, check, edit and explain apps in the Verifiable Build Format (VBF), JSON files ending in .vbf.json built from tested parts of packs such as app and food, with a professional look by default or the look the person wants, in CSS. Use when someone asks for an app, a digital menu with table orders, a .vbf.json file, a change to how an app looks, an app like a screen they show, or to fix or explain such a file.
 license: Apache-2.0
 metadata:
   homepage: https://verifiableformats.org/vbf
@@ -76,6 +76,10 @@ Every field, kind and problem code is in [references/format.md](references/forma
 
 ## How it looks
 
+A file without a design already looks finished. A person who asks for an app wants a professional result without
+knowing any of this, so follow [references/design.md](references/design.md): tune the default look through its
+tokens, turn a picture the person sends into a design, and look at the app before giving it.
+
 The look is CSS, written as JSON: property names in camelCase (`backgroundColor`, `borderRadius`), CSS values, and a
 number for pixels. Any part takes a `style`; the `app:Design` part holds what the whole app shares.
 
@@ -107,7 +111,10 @@ A part then says what it uses: `"style": "title"`, its own declarations `"style"
   for what repeats. Give dark mode its own values under `@media (prefers-color-scheme: dark)`.
 - States go inside a style: `:hover`, `:active`, `:focus-visible`, `:disabled`, `:checked`. Conditions too:
   `@media (min-width: 720px)`, `(prefers-reduced-motion: reduce)`, `(orientation: landscape)`, `(hover: hover)`.
-- Keep text readable: at least 4.5 to 1 between a text and what is behind it, in light and in dark.
+- Keep text readable: at least 4.5 to 1 between a text and what is behind it, in light and in dark. Keep targets at
+  least 44 pixels and words at least 12.
+- Draw a list of records as cards: a `template` part per record, which reads the record as `item`, and a grid `style`
+  on the list.
 - There are no selectors, and no value loads an address: no `url()`, `image-set()` or `@import`. Images are
   `app:Image` parts; fonts are the design's `fonts`, each an https font file or a Google Fonts `css2` address.
 
@@ -120,7 +127,10 @@ A part then says what it uses: `"style": "title"`, its own declarations `"style"
 3. Fix each problem by its code and place, and check again until it passes.
 4. Change a file only by small edits ([JSON Patch](https://www.rfc-editor.org/rfc/rfc6902)), each checked before it is
    kept: "make the burger featured" is one `replace`.
-5. Show the app running rather than describing it: open it in the web runtime of
+5. Look at it before giving it: take pictures on a phone and a desktop, in light and dark, fix what the report and the
+   pictures show, and compare it with the person's picture when there is one
+   ([references/design.md](references/design.md)).
+6. Show the app running rather than describing it: open it in the web runtime of
    https://github.com/verifiableformats/vbf-typescript with `?file=<address of the file>`.
-6. Explain the file in plain words, part by part, and never ask the person to read JSON. When they ask for a different
+7. Explain the file in plain words, part by part, and never ask the person to read JSON. When they ask for a different
    look, change the design or a part's `style`, check, and show it again.

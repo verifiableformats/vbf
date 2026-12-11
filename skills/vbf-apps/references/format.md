@@ -68,12 +68,12 @@ names are lowercase, never `id`; records have only declared fields, every requir
 
 | Kind            | Required                                       | Optional                                         |
 | --------------- | ---------------------------------------------- | ------------------------------------------------ |
-| `app:Screen`    | `title`, `children`                            | `start`, `role`, `state`                         |
+| `app:Screen`    | `title`, `children`                            | `start`, `role`, `state`, `hide_title`           |
 | `app:Text`      | `text` or `value` (expression)                 | `visible`                                        |
 | `app:Image`     | `src` (expression), `alt`                      | `visible`                                        |
-| `app:Button`    | `label` (up to 40), `on`                       | `enabled`, `visible`                             |
-| `app:List`      | `source` (entity), `show` (1 to 4 field names) | `on_select` (reads `item`), `visible`            |
-| `app:TextField` | `label`, `bind`                                | `input` (`text`, `long`, `number`), `check`, `enabled`, `visible` |
+| `app:Button`    | `label` (up to 40), `on`                       | `variant` (`primary`, `secondary`, `plain`), `enabled`, `visible` |
+| `app:List`      | `source` (entity), and `show` (1 to 4 field names) or `template` (a part) | `filter`, `sort`, `limit`, `empty`, `on_select` (reads `item`), `visible` |
+| `app:TextField` | `label`, `bind`                                | `input` (`text`, `long`, `number`), `placeholder`, `label_hidden`, `check`, `enabled`, `visible` |
 | `app:Choice`    | `label`, `bind`, and `options` or `source` + `show` | `multiple`, `check`, `enabled`, `visible`   |
 | `app:DateField` | `label`, `bind`                                | `time`, `check`, `enabled`, `visible`            |
 | `app:CheckBox`  | `label`, `bind`                                | `enabled`, `visible`                             |
@@ -91,6 +91,14 @@ names are lowercase, never `id`; records have only declared fields, every requir
 - `bind` and `set` are JSON Pointers into the state of the part's screen: `"/name"`. Declare the name first.
 - `check`: `[{ "must": { "expr": "size(state.name) > 0" }, "says": "Write a name." }]`.
 - A part sits in exactly one screen or container; containers never hold screens. The design sits in none.
+- A list's `template` is a part, often an `app:Card`, drawn once per record; it and the parts inside it read the record
+  as `item`, so `{ "value": { "expr": "item.name" } }` shows its name and a button's action acts on that record. The
+  template sits in the list only. `filter` keeps a record while it is true, such as
+  `item.name.contains(state.search)`; `sort` is `{ "by": "price", "order": "descending" }`; `limit` is 1 to 500;
+  `empty` is the words shown while no record is left.
+- An entry of a style list may hold only while an expression is true: `{ "when": { "expr": "state.picked == item.id" },
+  "style": { "outline": "2px solid currentColor" } }`; its `style` is a name or declarations.
+- Expressions add up a list with `sum(list)`: `sum(records.Line.map(l, l.total))`.
 - Every part but the design takes `style`: a name from the design's `styles`, CSS declarations in camelCase, or a list
   of both. A number is pixels. Inside a style, `:hover`, `:active`, `:focus-visible`, `:disabled` and `:checked`
   hold declarations for a state, and `@media (…)` for the screen's width or height, `prefers-color-scheme`,
