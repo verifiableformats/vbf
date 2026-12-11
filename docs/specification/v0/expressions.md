@@ -37,8 +37,11 @@ and two-variable comprehensions, and these:
 | Function    | What it gives                                                                                   |
 | ----------- | ----------------------------------------------------------------------------------------------- |
 | `sum(list)` | The numbers of a list added up: an `int` while every one is whole, else a `double`; `0` for none. |
+| `money(cents)` | Whole cents written as money the way the person's place writes it, such as `R$ 1.234,56` or `$1,234.56`; with no place, `1234.56`. |
 
-`sum` is how a cart totals its lines: `sum(records.Line.filter(l, l.order == order.id).map(l, l.price * l.qty))`. A
+`sum` is how a cart totals its lines: `sum(records.Line.filter(l, l.order == order.id).map(l, l.price * l.qty))`.
+Prices are kept as whole cents, so they add up exactly, and `money` writes them for people: `money(item.price)`. The
+place is the runtime's, from the person's language and currency, so one file reads right in every country. A
 runtime MAY stop an expression whose comprehensions run more than a million iterations, so a file cannot keep a
 screen waiting.
 

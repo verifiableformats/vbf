@@ -45,9 +45,9 @@ The `app` pack is the interface every app is made of. Its fields are in
 | ---------------------------------------------- | ------------------------------------------------------ |
 | `app:Screen`                                   | A screen: its `title`, shown unless `hide_title`, its `children` in order, the screen that opens first (`start`), the role it is for (`role`) and its `state`. |
 | `app:Text`, `app:Image`                        | Words, fixed or worked out from an expression, and pictures. |
-| `app:Button`, `app:List`                       | An action (`on`) that stands out as its `variant` says, and the records of an entity, one row each (`on_select`), kept by `filter`, ordered by `sort`, cut at `limit`, each drawn with the fields of `show` or a part (`template`), with `empty` words while none is left. |
+| `app:Button`, `app:List`                       | An action (`on`) with fixed words (`label`) or words worked out from an expression (`value`), an `icon` before them or alone (`label_hidden`), that stands out as its `variant` says, and the records of an entity, one row each (`on_select`), kept by `filter`, ordered by `sort`, cut at `limit`, each drawn with the fields of `show` or a part (`template`), with `empty` words while none is left. |
 | `app:TextField`, `app:Choice`, `app:DateField`, `app:CheckBox` | Fields, each bound (`bind`) to a value of the screen's state, with `check`; a text field may show `placeholder` words and keep its label for assistive technology only (`label_hidden`). |
-| `app:Icon`, `app:Divider`, `app:Video`, `app:Audio` | An icon of the shared set, a line, and media to play. |
+| `app:Icon`, `app:Divider`, `app:Video`, `app:Audio` | An icon, named from the shared set or drawn from SVG path data (`{ "path" }`), a line, and media to play. |
 | `app:Slider`                                   | A field that picks a number between two ends (`min`, `max`, `steps`). |
 | `app:Row`, `app:Column`, `app:Card`, `app:Tabs`, `app:Modal` | Containers that hold other parts, or show them above the screen. |
 | `app:Design`                                   | How the whole app looks, in CSS: `variables`, the style of the `app`, of each kind of part (`kinds`), named `styles`, `keyframes` and `fonts`. |

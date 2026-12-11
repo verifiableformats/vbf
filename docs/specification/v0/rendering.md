@@ -18,10 +18,10 @@ Each `app:Screen` becomes one A2UI surface on the basic catalog. Its parts becom
 | -------------- | ------------------------------------------------------------------------------------- |
 | `app:Screen`   | A surface, its title as a heading unless `hide_title`, and a `Column` of its children. |
 | `app:Text`     | `Text`, its words escaped so that they show as written.                              |
-| `app:Button`   | `Button` with a `Text` label, A2UI's `primary` variant for a `primary` button and `borderless` for a `plain` one. Pressing it sends an event the runtime turns into the action. |
+| `app:Button`   | `Button` with a `Text` label, or with a `Row` of an `Icon` and the `Text` when it has an `icon`; with `label_hidden`, the `Icon` alone, the words its accessibility label. A2UI's `primary` variant for a `primary` button and `borderless` for a `plain` one. Pressing it sends an event the runtime turns into the action. |
 | `app:List`     | `List` over the records the runtime keeps (`filter`, `sort`, `limit`), each row a `Card` with the fields of `show`, or the `template` part drawn for the record. With `empty`, a `Column` holds the list and a `Text` of those words, shown while no record is left. |
 | `app:TextField` | `TextField` with its `placeholder`; a `label_hidden` field keeps its label for assistive technology only. |
-| `app:Icon`, `app:Divider`, `app:Slider` | `Icon`, `Divider` and `Slider`.                              |
+| `app:Icon`, `app:Divider`, `app:Slider` | `Icon` (a drawn icon's `path` as its `svgPath`), `Divider` and `Slider`. |
 | `app:Video`, `app:Audio` | `Video` and `AudioPlayer`.                                                  |
 | `app:Modal`    | `Modal`, its trigger a `Button` with the modal's `label` and its content a `Column` of its children. |
 | `food:Menu`    | One heading and one `List` per section; each item a `Card` with its name, description, allergens and price. Choosing an item opens a surface with one `ChoicePicker` per option. |
