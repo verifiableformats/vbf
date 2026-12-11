@@ -89,6 +89,60 @@ Avoid: several bright colors, gradients behind words, borders and heavy shadows 
 whole sentences in capitals, emoji in place of icons (use `app:Icon`), and placeholder words such as "Lorem ipsum" or
 "Product 1".
 
+## Recipes
+
+**A header with search and icon buttons.** One row at the top of the first screen, held in place while the page
+scrolls. The name of the place first, the search box taking the room left, then icon buttons:
+
+```json
+{ "id": "header", "kind": "app:Row", "children": ["brand", "find", "saved", "cart"], "style": "header" },
+{ "id": "brand", "kind": "app:Text", "text": "Casa", "style": "brand" },
+{ "id": "find", "kind": "app:TextField", "label": "Search", "label_hidden": true, "placeholder": "Search",
+  "bind": "/q", "style": "search" },
+{ "id": "saved", "kind": "app:Button", "label": "Saved", "icon": "favorite", "label_hidden": true,
+  "variant": "plain", "on": { "go": "saved" } },
+{ "id": "cart", "kind": "app:Button", "icon": "shoppingCart",
+  "value": { "expr": "'Cart (' + string(size(records.Line)) + ')'" }, "on": { "go": "cart" } }
+```
+
+with these styles in the design, and the list's `filter` reading the search, such as
+`item.name.lowerAscii().contains(state.q.lowerAscii())`:
+
+```json
+"header": { "position": "sticky", "top": 0, "zIndex": 2, "alignItems": "center", "gap": 8, "flexWrap": "nowrap",
+            "padding": "8px 0", "background": "var(--vbf-ground)" },
+"brand": { "fontSize": 22, "fontWeight": 700, "marginRight": "auto" },
+"search": { "flex": 1, "minWidth": 0, "maxWidth": 420 }
+```
+
+**A tab bar on phones.** Apps with three to five main screens put them in a bar at the bottom of a phone, each tab
+an icon above a short word. A button set in a column (`"flexDirection": "column"`) puts its icon above its words.
+A part sits in one screen only, so each screen has its own bar with the same tabs, its own tab marked `tabOn`:
+
+```json
+{ "id": "shop-bar", "kind": "app:Row", "children": ["shop-tab-shop", "shop-tab-saved", "shop-tab-cart"],
+  "style": "tabBar" },
+{ "id": "shop-tab-shop", "kind": "app:Button", "label": "Shop", "icon": "home", "variant": "plain",
+  "on": { "go": "shop" }, "style": ["tab", "tabOn"] },
+{ "id": "shop-tab-saved", "kind": "app:Button", "label": "Saved", "icon": "favorite", "variant": "plain",
+  "on": { "go": "saved" }, "style": "tab" }
+```
+
+```json
+"tabBar": { "justifyContent": "space-around", "flexWrap": "nowrap", "gap": 0,
+            "borderTop": "1px solid var(--vbf-line)", "background": "var(--vbf-surface)",
+            "@media (max-width: 640px)": { "position": "fixed", "left": 0, "right": 0, "bottom": 0, "zIndex": 2,
+                                          "paddingBottom": "env(safe-area-inset-bottom)" },
+            "@media (min-width: 641px)": { "display": "none" } },
+"tab": { "flexDirection": "column", "flex": 1, "fontSize": 12, "fontWeight": 500, "color": "var(--vbf-muted)",
+         "padding": "6px 0" },
+"tabOn": { "color": "var(--vbf-accent)" },
+"page": { "paddingBottom": 72 }
+```
+
+Each screen takes the `page` style, so the bar never covers its last lines. On a wide screen the bar hides and the
+header carries the same places as icon buttons.
+
 ## From a picture the person sends
 
 When the person shows a screen they like, take its look, not its marks: no logo, brand name or picture from it.
