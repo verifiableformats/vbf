@@ -169,7 +169,9 @@ npm run look -- app.vbf.json look/
 ```
 
 It writes the four pictures and `report.json`, naming every text under 4.5 to 1, every target under 44 pixels and
-every word under 12 pixels. Then:
+every word under 12 pixels. Look at every screen, not only the first: `--press` presses a button by its words, in
+order, as a person would to reach the screen, such as `npm run look -- app.vbf.json look-cart/ --press "Add" --press
+"Cart (1)"`; the report names the title each view shows. Then:
 
 1. Read the report and fix each problem it names.
 2. Look at the pictures, next to the person's picture when there is one, and list what differs, largest first:
