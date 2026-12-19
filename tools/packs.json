@@ -3,12 +3,17 @@
     {
       "id": "app",
       "repository": "https://github.com/verifiableformats/vbf-pack-app",
-      "commit": "43db59c9f03b5dfc01f3f3f28057aaf874ab288c"
+      "commit": "df828afe864de3f02421a3752d4bbd235bf021c4"
     },
     {
       "id": "workspace",
       "repository": "https://github.com/verifiableformats/vbf-pack-workspace",
       "commit": "b4fdddf26ef344ce751420b5fdee7b4f4090c079"
+    },
+    {
+      "id": "site",
+      "repository": "https://github.com/verifiableformats/vbf-pack-site",
+      "commit": "47e088eb423b0157604fdcf1fa00c69bb7753685"
     },
     {
       "id": "food",
