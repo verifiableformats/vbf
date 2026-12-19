@@ -68,7 +68,7 @@ names are lowercase, never `id`; records have only declared fields, every requir
 
 | Kind            | Required                                       | Optional                                         |
 | --------------- | ---------------------------------------------- | ------------------------------------------------ |
-| `app:Screen`    | `title`, `children`                            | `start`, `role`, `state`, `hide_title`           |
+| `app:Screen`    | `title`, `children`                            | `start`, `role`, `state`, `hide_title`, `path`, `description`, `image` |
 | `app:Text`      | `text` or `value` (expression)                 | `visible`                                        |
 | `app:Image`     | `src` (expression), `alt`                      | `visible`                                        |
 | `app:Button`    | `label` (up to 40) or `value` (expression), `on` | `icon`, `label_hidden` (needs `icon`), `variant` (`primary`, `secondary`, `plain`), `enabled`, `visible` |
@@ -85,7 +85,7 @@ names are lowercase, never `id`; records have only declared fields, every requir
 | `app:Modal`     | `label` (of the button that opens it), `children` | `visible`                                     |
 | `app:Video`     | `src` (expression)                             | `poster` (expression), `visible`                 |
 | `app:Audio`     | `src` (expression), `description`              | `visible`                                        |
-| `app:Design`    |                                                | `fonts`, `variables`, `app`, `kinds`, `styles`, `keyframes` |
+| `app:Design`    |                                                | `fonts`, `variables`, `app`, `kinds`, `styles`, `keyframes`, `icon`, `language`, `currency` |
 
 - `state`: `{ "name": { "type": "string", "start": "" } }`, types from JSON Schema. Expressions read it as `state.name`.
 - `bind` and `set` are JSON Pointers into the state of the part's screen: `"/name"`. Declare the name first.

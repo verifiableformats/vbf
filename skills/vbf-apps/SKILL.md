@@ -1,6 +1,6 @@
 ---
 name: vbf-apps
-description: Write, check, edit and explain apps in the Verifiable Build Format (VBF), JSON files ending in .vbf.json built from tested parts of packs such as app and food, with a professional look by default or the look the person wants, in CSS. Use when someone asks for an app, a digital menu with table orders, a .vbf.json file, a change to how an app looks, an app like a screen they show, or to fix or explain such a file.
+description: Write, check, edit and explain apps in the Verifiable Build Format (VBF), JSON files ending in .vbf.json built from tested parts of packs such as app and food, with a professional look by default or the look the person wants, in CSS. Use when someone asks for an app, a digital menu with table orders, a .vbf.json file, a change to how an app looks, an app like a screen they show, a website made of such screens, or to fix or explain such a file.
 license: Apache-2.0
 metadata:
   homepage: https://verifiableformats.org/vbf
@@ -117,6 +117,16 @@ A part then says what it uses: `"style": "title"`, its own declarations `"style"
   on the list.
 - There are no selectors, and no value loads an address: no `url()`, `image-set()` or `@import`. Images are
   `app:Image` parts; fonts are the design's `fonts`, each an https font file or a Google Fonts `css2` address.
+
+## Sites
+
+A site is the same file with an address on every screen: `"path": "/"` for the screen that opens first, `"/about"`,
+and `"/404"` for the page shown at an address the site lacks. Add `"site@0.1.0"` to `uses`. Each screen gets the
+`description` and `image` that search results and shared links show, and the design gets the site's `icon`, the
+`language` its words are written in (`"pt-BR"`) and the `currency` of its prices. A site shows words, pictures,
+buttons, cards, rows, columns, icons, video and audio; buttons `go` to a screen or `open` an address, since a page keeps
+no data. Publish it with `vbf publish site.vbf.json public/ --address https://example.org` from
+https://github.com/verifiableformats/vbf-rust, and look at the pages in a browser before giving them.
 
 ## Building and changing a file
 
