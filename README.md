@@ -33,6 +33,7 @@ here, with the format; every other pack lives in a repository of its own:
 | ----------------------------------------------------- | ------------------------------------------------------------------ |
 | [`core`](packs/core)                                  | The shape of any file, actions, expressions and the links by id.   |
 | [`app`](https://github.com/verifiableformats/vbf-pack-app)               | Screens, texts, buttons and lists.                                 |
+| [`site`](https://github.com/verifiableformats/vbf-pack-site)             | The rules a file keeps to be published as a site of static pages.  |
 | [`food`](https://github.com/verifiableformats/vbf-pack-food)             | Menus, options, tables, orders, a cart and a kitchen.              |
 | [`country-br`](https://github.com/verifiableformats/vbf-pack-country-br) | Brazil: the business, NFC-e for each sale, item tax data and LGPD. |
 
