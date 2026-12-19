@@ -14,6 +14,7 @@ with exactly one of these forms.
 | `{ "set": "/draft/title", "to": {…} }`                    | A value of the screen's state changes.               |
 | `{ "save": "Post", "values": {…}, "record": {…} }`        | A record is written: a new one, or the one named.    |
 | `{ "remove": "Post", "record": {…} }`                     | A record is removed.                                 |
+| `{ "remove": "Post", "where": {…} }`                      | Every record that matches is removed.                |
 | `{ "open": {…} }`                                         | An address opens: a web page, an email, a phone.     |
 | `{ "call": "payments.charge", "with": {…} }`              | The runtime calls an operation of a block.           |
 | `{ "do": [ … ] }`                                         | Two to ten of the actions above run in order.        |
@@ -44,8 +45,10 @@ not declare.
 `save` names an entity of the file and writes the fields in `values`. With `record`, the id of a record, it changes that
 record; without it, it adds a new one. A value that is `null` or an empty text leaves its field out: a new record does
 not get it, and a record being changed loses it, so a form can save a field the person left empty. `remove` names an
-entity and the `record` to remove. Both go through the `data` block, so the file MUST list `data` in `needs`. The data
-block refuses what the person's role may not write, and a record that does not match its kind.
+entity and the `record` to remove, or instead `where`, an expression that reads each record of the entity as `item`:
+every record for which it is true is removed, such as the lines of a cart once it is paid. Both go through the `data`
+block, so the file MUST list `data` in `needs`. The data block refuses what the person's role may not write, and a
+record that does not match its kind.
 
 ```json
 { "save": "Post", "record": { "expr": "state.post" }, "values": { "status": { "expr": "'published'" } } }

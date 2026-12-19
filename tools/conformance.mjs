@@ -2,7 +2,8 @@
 //
 // 1. The core pack, and the official packs at the commits tools/packs.json pins, pass their own examples with
 //    `verify test-pack`, so a change to the core pack cannot break them.
-// 2. The example apps, and every file a skill shows, pass `verify check`.
+// 2. The example apps, every file a skill shows and each starting design of the skill, in an example app, pass
+//    `verify check`.
 // 3. Every rule of the core pack has a problem on the specification's problems page and at least one example that must
 //    fail with it, and every example file is listed in its cases. The other packs check their own rules in their
 //    repositories.
@@ -90,6 +91,17 @@ for (const file of files(join(root, "skills"), ".md")) {
   }
 }
 if (shown === 0) failures.push("skills: no skill shows a file");
+// Each starting design of the skill, given to the first example app, passes.
+const designs = files(join(root, "skills", "vbf-apps", "assets", "designs"), ".json");
+const base = JSON.parse(readFileSync(examples[0], "utf8"));
+for (const design of designs) {
+  const label = relative(root, design);
+  const copy = join(scratch, `design-${designs.indexOf(design)}.vbf.json`);
+  const parts = base.parts.filter((part) => part.kind !== "app:Design");
+  writeFileSync(copy, JSON.stringify({ ...base, parts: [...parts, JSON.parse(readFileSync(design, "utf8"))] }));
+  checkFile(copy, label);
+}
+if (designs.length === 0) failures.push("skills: no starting design");
 
 // 3. The core pack's rules, the problems page and its examples agree.
 const problemsPage = readFileSync(join(root, "docs", "specification", "v0", "problems.md"), "utf8");
@@ -202,6 +214,6 @@ if (failures.length) {
 }
 console.log(
   `ok: ${packs.length} packs, ${ids.length} core rules, ${listed.length} core cases, ${examples.length} examples, ` +
-    `${shown} files in skills, ` +
+    `${shown} files in skills, ${designs.length} designs, ` +
     `${contracts.length} blocks, ${requests.size} operations, ${calls} calls`,
 );

@@ -141,7 +141,7 @@
     {
       "file": "pass/actions.vbf.json",
       "valid": true,
-      "note": "A sequence that saves a record, sets a value and goes to a screen; removing a record; opening a link."
+      "note": "A sequence that saves a record, sets a value and goes to a screen; removing a record, and every record that matches; opening a link."
     },
     {
       "file": "fail/action-save-entity-unknown.vbf.json",
@@ -207,7 +207,19 @@
       "file": "fail/action-remove-no-record.vbf.json",
       "valid": false,
       "problems": ["core.shape"],
-      "note": "Removing without saying which record."
+      "note": "Removing without saying which record, or which records."
+    },
+    {
+      "file": "fail/action-remove-record-and-where.vbf.json",
+      "valid": false,
+      "problems": ["core.shape"],
+      "note": "Removing one record and every record that matches, at once."
+    },
+    {
+      "file": "fail/action-where-syntax.vbf.json",
+      "valid": false,
+      "problems": ["core.expression.syntax"],
+      "note": "Removing the records that match an expression that does not parse."
     },
     {
       "file": "pass/fields.vbf.json",

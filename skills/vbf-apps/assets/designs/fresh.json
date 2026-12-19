@@ -1,0 +1,32 @@
+{
+  "id": "look",
+  "kind": "app:Design",
+  "fonts": [
+    {
+      "family": "Plus Jakarta Sans",
+      "src": "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800"
+    }
+  ],
+  "variables": {
+    "--vbf-ground": "#f3f7f2",
+    "--vbf-surface": "#ffffff",
+    "--vbf-ink": "#13231a",
+    "--vbf-muted": "#56665c",
+    "--vbf-line": "#dfe8e0",
+    "--vbf-accent": "#0f7a4a",
+    "--vbf-on-accent": "#ffffff",
+    "--vbf-font": "'Plus Jakarta Sans', system-ui, sans-serif",
+    "--vbf-title-font": "'Plus Jakarta Sans', system-ui, sans-serif",
+    "--vbf-radius": "16px",
+    "--vbf-space": "16px",
+    "@media (prefers-color-scheme: dark)": {
+      "--vbf-ground": "#0e1712",
+      "--vbf-surface": "#16211b",
+      "--vbf-ink": "#e9f2ec",
+      "--vbf-muted": "#9fb2a6",
+      "--vbf-line": "#26342c",
+      "--vbf-accent": "#5fd39a",
+      "--vbf-on-accent": "#062514"
+    }
+  }
+}
