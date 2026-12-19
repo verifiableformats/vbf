@@ -83,7 +83,8 @@ have one, in light and in dark.
 - **Readable and reachable.** At least 4.5 to 1 between words and what is behind them, 3 to 1 for large words and
   icons, in light and in dark; targets of at least 44 by 44; no words under 12 pixels.
 - **Calm motion.** Short transitions (120 to 200 ms) on press and hover, nothing that loops, and none under
-  `prefers-reduced-motion: reduce`.
+  `prefers-reduced-motion: reduce`. A part that rises as it scrolls into view (`animationTimeline: "view()"`) ends its
+  effect by `animationRange: "entry 0% entry 100%"`, so the last parts of a short page finish too.
 
 Avoid: several bright colors, gradients behind words, borders and heavy shadows on the same card, centered paragraphs,
 whole sentences in capitals, emoji in place of icons (use `app:Icon`), and placeholder words such as "Lorem ipsum" or

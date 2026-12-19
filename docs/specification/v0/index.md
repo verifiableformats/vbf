@@ -18,7 +18,7 @@ runtime runs it as it is, without generating code.
 | --------- | ------------------------------------------------------------------------------------------ | ---------- |
 | Core      | How any file is put together: [the file](./file), [parts](./parts), [data](./data), [actions](./actions) and [expressions](./expressions). | Seldom     |
 | Packs     | The kinds of one area, with the rules of that area and the examples that prove the rules.  | Per area   |
-| Renderers | What turns a file into something a person uses, such as screens ([Rendering](./rendering)). | Per target |
+| Renderers | What turns a file into something a person uses, such as screens ([Rendering](./rendering)) or the pages of a site ([Sites](./sites)). | Per target |
 
 A new area is a new pack and changes nothing in the core. A new target is a new renderer and changes no file.
 
@@ -52,5 +52,6 @@ Packs come in four layers, core, interface, domain and country, and anyone may p
 | `app`                           | Interface | `Screen`, `Text`, `Image`, `Button`, `List`, `TextField`, `Choice`, `DateField`, `CheckBox`, `Row`, `Column`, `Card`, `Tabs`. |
 | `workspace`                     | Interface | `Table`, `Board`, `Calendar`, `Metric`.                              |
 | `food`                          | Domain    | `MenuItem`, `Modifier`, `Table`, `Order`, `Menu`, `Cart`, `Kitchen`. |
+| `site`                          | Interface | No kinds: the rules a file keeps to be published as a site.          |
 | `content`                       | Domain    | `Post`, `Channel`.                                                   |
 | `country-br`                    | Country   | `Business`, `ItemTax`.                                               |
